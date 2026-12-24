@@ -1,200 +1,179 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TokoGadgetKu - Case Powerbank</title>
+<title>Toko GadgetKu</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f5f5f5;color:#222;padding-bottom:80px}
-header{background:#ff5a00;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:50}
-header b{font-size:20px;white-space:nowrap}header input{border:0;border-radius:20px;padding:8px 12px;flex:1;min-width:0}
-.video{margin:12px;border-radius:16px;overflow:hidden;position:relative;background:#000}
-.video video{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
-.video div{position:absolute;left:16px;bottom:20px;color:#fff;text-shadow:0 2px 8px #000}
-.kolom{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;margin:0 12px 12px;padding:12px 4px;border-radius:14px;text-align:center;font-size:12px}
-.kolom .pencet{cursor:pointer}
-.kategori{display:flex;gap:10px;padding:4px 12px;overflow-x:auto;text-align:center;font-size:12px}
-.kategori div{cursor:pointer;min-width:58px}
-.kategori span{display:flex;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #eee;align-items:center;justify-content:center;font-weight:bold;margin:0 auto 4px}
-.kategori .aktif span{border-color:#ff5a00;color:#ff5a00}
-.judul{display:flex;justify-content:space-between;padding:14px 12px 4px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#fff;border-radius:16px;padding:10px;position:relative}
-.card img{width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover;background:#eee}
-.label{position:absolute;top:16px;left:16px;background:#ff5a00;color:#fff;font-size:10px;font-weight:bold;padding:3px 7px;border-radius:6px}
-.harga{color:#ff5a00;font-weight:bold;font-size:17px;margin:4px 0}
-.coret{color:#999;text-decoration:line-through;font-size:12px}
-.diskon{background:#ffe4d6;color:#ff5a00;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:bold}
-.beli{width:100%;background:#16a34a;color:#fff;border:0;padding:10px;border-radius:9px;font-weight:bold;cursor:pointer}
-.kotak{background:#fff;margin:12px;padding:14px;border-radius:16px}
-.kotak img{width:100%;border-radius:12px}
-.warna{display:flex;gap:10px;margin:12px 0}
-.warna div{width:34px;height:34px;border-radius:50%;border:3px solid #ddd;cursor:pointer}
-.warna .aktif{border-color:#ff5a00}
-input[type=text],textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin:6px 0}
-.testi{background:#fff;border-radius:16px;padding:14px;margin:12px}
-#popup{position:fixed;left:10px;bottom:70px;background:#fff;border-radius:10px;padding:8px 10px;box-shadow:0 4px 16px #0003;z-index:99;font-size:11px;line-height:1.35;max-width:58%}
-#order{position:fixed;left:0;right:0;bottom:0;background:#16a34a;color:#fff;text-align:center;padding:16px;font-weight:bold;text-decoration:none;z-index:98}
-.halaman{position:fixed;inset:0;background:#f5f5f5;z-index:200;overflow-y:auto;padding-bottom:30px}
-.kepalaHalaman{background:#ff5a00;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.kepalaHalaman span{cursor:pointer}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f5f5f5}
+header{background:#00a651;color:#fff;padding:14px;font-weight:bold;font-size:20px;position:sticky;top:0;z-index:5}
+video{width:100%;height:220px;object-fit:cover;background:#000}
+.cats{display:flex;gap:4px;padding:14px 6px;background:#fff}
+.cat{text-align:center;font-size:11px;flex:1;cursor:pointer}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003;display:flex;align-items:center;justify-content:center;font-weight:800;margin:auto}
+.semua{background:#00a651;color:#fff;font-size:22px}.vivo{color:#415fff;font-style:italic}
+.samsung{color:#1428a0;font-size:9px}.mi{background:#ff6900;color:#fff;border-radius:14px}
+.oppo{color:#1db954}.apple{font-size:10px;color:#000}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:170px;object-fit:cover;background:#eee}
+.card div{padding:10px}.price{color:#00a651;font-weight:bold;font-size:18px}
+.old{color:#888;text-decoration:line-through;font-size:13px}
+.buy{background:#00a651;color:#fff;border:0;width:100%;padding:10px;border-radius:8px;font-weight:bold}
+#detail{display:none;position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;padding-bottom:90px}
+#detail img.main{width:100%;height:360px;object-fit:contain;background:#fff}
+.pad{padding:14px}.back{background:#00a651;color:#fff;padding:14px;font-weight:bold;cursor:pointer}
+.chip{border:1px solid #ccc;background:#fff;padding:8px 12px;border-radius:20px;margin:4px}
+.chip.on{border-color:#00a651;color:#00a651;background:#e8f7ee;font-weight:bold}
+.warna{width:38px;height:38px;border-radius:50%;border:2px solid #ddd;display:inline-block;margin:4px;cursor:pointer}
+.warna.on{border-color:#00a651;box-shadow:0 0 0 2px #00a651}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;padding:10px;box-shadow:0 -2px 10px #0002}
+.bottom button{flex:1;padding:15px;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+.wa{background:#25d366;color:#fff}
+.qty button{width:34px;height:34px;font-size:18px}
+input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+#popup{display:none;position:fixed;left:12px;bottom:12px;background:#fff;border-radius:14px;box-shadow:0 4px 20px #0004;padding:12px 34px 12px 12px;z-index:30;max-width:300px;font-size:14px}
 </style></head><body>
-
-<header><b>TokoGadgetKu</b><input id="cari" placeholder="Cari case powerbank..." oninput="cariProduk()"><span>🛒</span></header>
-
-<div class="video">
+<header>🛍️ Toko GadgetKu</header>
 <video src="video.mp4" autoplay muted loop playsinline></video>
-<div><span style="font-size:26px;font-weight:bold">CASE POWERBANK</span><br>
-<span>3 Warna | 78% Charged</span></div></div>
-
-<div class="kolom">
-<div class="pencet" onclick="bukaBagian('bagianBukti')">🧾<br><b>Bukti Transfer</b><br>Transfer Aman</div>
-<div>🛡️<br><b>Garansi Resmi</b><br>7 Hari</div>
-<div class="pencet" onclick="bukaBagian('bagianTestimoni')">⭐<br><b>Testimoni</b><br>4.9/5</div>
+<div style="display:flex;background:#fff;margin:10px;border-radius:14px;padding:16px 4px;text-align:center;box-shadow:0 2px 8px #0001;font-size:14px;line-height:1.4">
+<div style="flex:1;cursor:pointer" onclick="bukaInfo('transfer')"><span style="font-size:26px">🧾</span><br><b>Bukti Transfer</b><br><span style="color:#555;font-size:12px">Transfer Aman</span></div>
+<div style="flex:1;cursor:pointer" onclick="bukaInfo('garansi')"><span style="font-size:26px">🛡️</span><br><b>Garansi Resmi</b><br><span style="color:#555;font-size:12px">7 Hari</span></div>
+<div style="flex:1;cursor:pointer" onclick="bukaInfo('testimoni')"><span style="font-size:26px">⭐</span><br><b>Testimoni</b><br><span style="color:#555;font-size:12px">4.9/5</span></div>
 </div>
-
-<div class="kategori" id="kategori"></div>
-<div class="judul"><b style="font-size:20px">Case Powerbank</b>
-<span style="color:#ff5a00;cursor:pointer" onclick="filterProduk('Semua')">Lihat Semua &gt;</span></div>
-
-<div class="grid" id="daftar"></div>
-<div class="kotak" id="detail" style="display:none"></div>
-<p style="text-align:center;color:#888;padding:16px">TokoGadgetKu © 2026</p>
-
-<div id="bagianTestimoni" class="halaman" style="display:none">
-<div class="kepalaHalaman">
-<span onclick="tutupBagian('bagianTestimoni')">← Kembali</span>
-<b>Testimoni Pembeli</b><span style="width:70px"></span></div>
-<p style="text-align:center">⭐⭐⭐⭐⭐ 4.9/5.0</p>
-<div id="daftarTesti"></div></div>
-
-<div id="bagianBukti" class="halaman" style="display:none">
-<div class="kepalaHalaman">
-<span onclick="tutupBagian('bagianBukti')">← Kembali</span>
-<b>Bukti Transfer Pembeli</b><span style="width:70px"></span></div>
-<div class="kotak" style="text-align:center">
-🧾<br><b>Transfer Aman</b><br>
-<span style="color:#888">Bukti transfer pembeli akan ditampilkan di sini</span>
+<div id="info" style="display:none;position:fixed;inset:0;background:#f5f5f5;z-index:20;overflow:auto">
+<div class="back" onclick="info.style.display='none';clearInterval(slide)">← Kembali</div>
+<div class="pad" id="isinfo"></div>
+</div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div style="background:#fff;margin:10px;border-radius:14px;padding:16px">
+<h3 style="text-align:center;margin:0">Bukti Transfer Pembeli</h3>
+<p style="text-align:center;color:#555">Terima kasih sudah percaya belanja di Toko GadgetKu 🙏</p>
+<img id="buktimuter" src="bukti1.jpg" style="width:100%;height:260px;object-fit:cover;border-radius:10px;background:#ddd">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<img src="bukti1.jpg" style="width:100%;height:170px;object-fit:cover;border-radius:10px;background:#ddd">
+<img src="bukti2.jpg" style="width:100%;height:170px;object-fit:cover;border-radius:10px;background:#ddd">
+<img src="bukti3.jpg" style="width:100%;height:170px;object-fit:cover;border-radius:10px;background:#ddd">
+<img src="bukti4.jpg" style="width:100%;height:170px;object-fit:cover;border-radius:10px;background:#ddd">
 </div></div>
-
-<div id="popup"></div>
-<a id="order" href="#" target="_blank">💬 Order Langsung via WhatsApp</a>
-
+<div id="popup">
+<span style="position:absolute;right:10px;top:6px;cursor:pointer;color:#888" onclick="popup.style.display='none'">✕</span>
+<div style="color:#00a651;font-size:12px;font-weight:bold">✅ PEMBELIAN TERVERIFIKASI</div>
+<div id="popupisi"></div>
+</div>
+<div id="detail">
+<div class="back" onclick="tutup()">← Toko GadgetKu</div>
+<img class="main" id="dimg">
+<div class="pad">
+<div class="price" id="dharga" style="font-size:26px;color:#ff5a00">Rp149.000</div>
+<span class="old" id="dhargalama">Rp249.000</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span>
+<h3 id="djudul"></h3>
+<p>Case charger powerbank, material silikon lembut, presisi &amp; aman.</p>
+<p>⭐ 4.9 &nbsp;|&nbsp; Terjual 640 &nbsp;|&nbsp; Stok <b style="color:#00a651">87</b></p>
+<p>🚚 Dikirim dari Karanganyar</p>
+<p><b>Kapasitas Powerbank:</b> <span id="dkapasitasnama">5.000 mAh</span></p>
+<div id="dkapasitas"></div>
+<p><b>Variasi Warna:</b> <span id="dwarnanama">Orange</span></p>
+<div id="dwarna"></div>
+<p><b>Tipe HP:</b> <span id="dtipenama"></span></p>
+<div id="dtipe"></div>
+<p class="qty"><b>Jumlah</b> &nbsp;
+<button onclick="ubah(-1)">−</button> <b id="dqty">1</b>
+<button onclick="ubah(1)">+</button>
+<span style="float:right;text-align:right">Total<br><b class="price" id="dtotal">Rp149.000</b></span></p>
+<p>🛡️ Garansi Toko 7 Hari • Pengiriman Cepat</p>
+<p><b>Data Penerima:</b></p>
+<input id="nama" placeholder="Nama Penerima">
+<input id="hp" placeholder="No HP / WhatsApp" type="tel">
+<textarea id="alamat" placeholder="Alamat Lengkap (Jalan, RT/RW, Desa, Kecamatan, Kabupaten, Kode Pos)" rows="3"></textarea>
+</div>
+<div class="bottom">
+<button class="wa" onclick="checkout()">Checkout via WhatsApp</button>
+</div></div>
 <script>
 const WA="6285821931604";
-document.getElementById("order").href="https://wa.me/"+WA;
-function bukaBagian(id){
- document.getElementById(id).style.display="block";
- document.getElementById(id).scrollTop=0;}
-function tutupBagian(id){
- document.getElementById(id).style.display="none";}
-
 const produk=[
-{nama:"Vivo",tipe:"Vivo Y28 / Y19s",foto:"vivo.jpg",terjual:"1,2RB",label:"TERLARIS"},
-{nama:"Samsung",tipe:"Samsung A15 / A25",foto:"samsung.jpg",terjual:"980",label:"PROMO"},
-{nama:"Xiaomi",tipe:"Xiaomi Redmi 13 / Note 13",foto:"xiaomi.jpg",terjual:"850",label:""},
-{nama:"Oppo",tipe:"Oppo A3 / A60",foto:"oppo.jpg",terjual:"760",label:"BARU"},
-{nama:"iPhone",tipe:"iPhone 13/14/15",foto:"iphone.jpg",terjual:"1,5RB",label:"TERLARIS"},
-{nama:"Vivo",tipe:"Vivo Y36 / Y27",foto:"vivo2.jpg",terjual:"640",label:""}];
-let pilihProduk="",pilihWarna="Orange";
-
-["Semua","Vivo","Samsung","Xiaomi","Oppo","iPhone"].forEach((k,i)=>{
- document.getElementById("kategori").innerHTML+=
- `<div class="${i==0?'aktif':''}" onclick="filterProduk('${k}',this)"><span>${k[0]}</span>${k}</div>`;});
-
-produk.forEach(p=>{
- document.getElementById("daftar").innerHTML+=`
- <div class="card" data-nama="${p.nama}">
- ${p.label?`<span class="label">${p.label}</span>`:""}
- <img src="${p.foto}">
- <h3 style="margin:8px 0 2px;font-size:15px">Case Powerbank ${p.nama}</h3>
- <span style="color:#888;font-size:12px">${p.tipe}<br>10.000 mAh</span>
- <p style="margin:6px 0 0"><span class="coret">Rp249.000</span> <span class="diskon">-40%</span></p>
- <p class="harga">Rp149.000</p>
- <p style="color:#888;font-size:12px">⭐4.9 | Terjual ${p.terjual}</p>
- <button class="beli" onclick="buka('${p.nama} ${p.tipe}','${p.foto}')">Beli</button></div>`;});
-
-function filterProduk(merek,el){
- document.querySelectorAll(".kategori div").forEach(b=>b.classList.remove("aktif"));
- if(el)el.classList.add("aktif");
- document.querySelectorAll(".card").forEach(c=>{
-  c.style.display=(merek=="Semua"||c.dataset.nama==merek)?"block":"none";});}
-function cariProduk(){
- let q=document.getElementById("cari").value.toLowerCase();
- document.querySelectorAll(".card").forEach(c=>{
-  c.style.display=c.dataset.nama.toLowerCase().includes(q)?"block":"none";});}
-
-function buka(nama,foto){
- pilihProduk=nama;pilihWarna="Orange";
- let d=document.getElementById("detail");d.style.display="block";
- d.innerHTML=`<img src="${foto}"><h2>Case Powerbank ${nama}</h2>
- <p><span class="coret">Rp249.000</span> <span class="diskon">-40%</span></p>
- <p class="harga">Rp149.000</p><p>Pilih Warna:</p><div class="warna">
- ${[["Orange","#ff6a00"],["Hitam","#111"],["Biru","#2563eb"],["Pink","#f9a8d4"],["Putih","#fff"]].map((w,i)=>
- `<div class="${i==0?'aktif':''}" title="${w[0]}" style="background:${w[1]}" onclick="pilihWarna='${w[0]}';document.querySelectorAll('.warna div').forEach(e=>e.classList.remove('aktif'));this.classList.add('aktif')"></div>`).join("")}
- </div><input type="text" id="namaPembeli" placeholder="Nama pembeli">
- <textarea id="alamat" placeholder="Alamat lengkap"></textarea>
- <button class="beli" onclick="checkout()">Checkout via WhatsApp</button>
- <div id="struk"></div>`;
- d.scrollIntoView({behavior:"smooth"});}
-
+{nama:"Case Powerbank VIVO - Battery Case",merk:"Vivo",img:"vivo.jpg",tipe:["VIVO Y02","VIVO Y03","VIVO Y16","VIVO Y17s","VIVO Y18","VIVO Y22","VIVO Y27","VIVO Y28","VIVO Y36","VIVO Y100","VIVO V25","VIVO V27","VIVO V29","VIVO V30","VIVO V40"]},
+{nama:"Case Powerbank SAMSUNG - Battery Case",merk:"Samsung",img:"samsung.jpg",tipe:["SAMSUNG A05","SAMSUNG A05s","SAMSUNG A15","SAMSUNG A25","SAMSUNG A35","SAMSUNG A54","SAMSUNG A55","SAMSUNG M15","SAMSUNG M34","SAMSUNG S21","SAMSUNG S22","SAMSUNG S23","SAMSUNG S23 FE","SAMSUNG S24","SAMSUNG S24 FE"]},
+{nama:"Case Powerbank XIAOMI - Battery Case",merk:"Xiaomi",img:"xiaomi.jpg",tipe:["REDMI 12","REDMI 13C","REDMI 14C","REDMI NOTE 12","REDMI NOTE 13","REDMI NOTE 13 PRO","REDMI NOTE 14","POCO C65","POCO M6","POCO X5","POCO X6","POCO F5","POCO F6","XIAOMI 13","XIAOMI 14"]},
+{nama:"Case Powerbank OPPO - Battery Case",merk:"Oppo",img:"oppo.jpg",tipe:["OPPO A18","OPPO A38","OPPO A58","OPPO A60","OPPO A78","OPPO A79","OPPO A98","OPPO A3 PRO","OPPO RENO 8","OPPO RENO 10","OPPO RENO 11","OPPO RENO 12","OPPO RENO 12 F","OPPO FIND X7","OPPO FIND X8"]},
+{nama:"Case Powerbank iPHONE - Battery Case",merk:"iPhone",img:"iphone.jpg",tipe:["iPHONE X","iPHONE XR","iPHONE 11","iPHONE 11 PRO MAX","iPHONE 12","iPHONE 12 PRO MAX","iPHONE 13","iPHONE 13 PRO MAX","iPHONE 14","iPHONE 14 PRO MAX","iPHONE 15","iPHONE 15 PRO MAX","iPHONE 16","iPHONE 16 PRO MAX","iPHONE 17","iPHONE 17 AIR","iPHONE 17 PRO","iPHONE 17 PRO MAX"]}
+];
+const kat=[["Semua","▦","semua"],["Vivo","vivo","vivo"],["Samsung","SAMSUNG","samsung"],["Xiaomi","mi","mi"],["Oppo","oppo","oppo"],["iPhone","iPhone","apple"]];
+cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div class="logo ${k[2]}">${k[1]}</div>${k[0]}</div>`).join("");
+let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh",slide;
+function tampil(f){grid.innerHTML=produk.filter(p=>f=="Semua"||p.merk==f).map(p=>
+`<div class="card" onclick="buka('${p.merk}')"><img src="${p.img}"><div>
+<p>${p.nama}</p>
+<span class="old">Rp249.000</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span>
+<div class="price" style="color:#ff5a00;font-size:22px">Rp149.000</div>
+<p style="color:#777;margin:6px 0">⭐ 4.9 | Terjual 640</p>
+<button class="buy">Beli</button></div></div>`).join("")}
+tampil("Semua");
+const nama30=["Sari","Rina","Budi","Dewi","Andi","Putri","Agus","Maya","Rudi","Sinta","Dian","Fajar","Lina","Yoga","Tia","Bambang","Nia","Rizki","Wulan","Hendra","Fitri","Dedi","Ayu","Ilham","Ratna","Joko","Mega","Arif","Lestari","Bagus"];
+const kota30=["Surabaya","Solo","Karanganyar","Semarang","Yogyakarta","Jakarta","Bandung","Sukoharjo","Klaten","Boyolali","Sragen","Wonogiri","Magelang","Purwokerto","Malang","Kediri","Madiun","Pekalongan","Tegal","Cirebon","Bekasi","Depok","Bogor","Tangerang","Medan","Palembang","Makassar","Denpasar","Pontianak","Balikpapan"];
+const kata30=["Suka warna orange-nya, bahannya bagus.","Case-nya bagus kak, ngecasnya cepat, warnanya lucu.","Pengiriman cepat, barang sesuai, recommended kak.","Sudah 2 kali beli di sini, amanah kak.","Baterainya awet, HP jadi nggak lowbat lagi kak.","Pas banget di HP, nggak longgar sama sekali.","Bahannya lembut, enak digenggam, nggak licin.","Ngecasnya cepat, sehari cukup sekali cas kak.","Packing rapi, ada bubble wrap, aman kak.","Warnanya cantik, sesuai foto kak.","Admin fast respon, dibantu pilih tipe HP kak.","Sudah dicoba seminggu, baterai nambah beneran kak.","Buat kerja di luar enak, nggak takut lowbat.","Harganya worth it, kualitasnya bagus kak.","Tombolnya empuk, lubangnya presisi semua kak.","Anak saya suka, warnanya lucu banget kak.","Awalnya ragu, ternyata beneran bisa ngecas kak.","Kirim dari Karanganyar cepat sampai kak.","Case-nya nggak bikin HP panas kak.","Sudah beli buat suami juga, puas kak.","Baterai 10.000 mAh awet banget kak.","Nggak berat, tetap nyaman di kantong kak.","Garansinya jelas, toko amanah kak.","Foto sama aslinya sama persis kak.","Ngecas sambil dipakai tetap aman kak.","Recommended buat yang sering di jalan kak.","Barangnya ori, segelnya rapi kak.","Pelayanan ramah, pengiriman kilat kak.","Sudah langganan di toko ini kak.","Puas banget, bintang 5 buat toko ini kak."];
+const testi=nama30.map((n,i)=>{
+let p=produk[i%produk.length];
+return[n,kota30[i],p.img,"Case "+p.merk+", "+["Orange","Hitam","Biru","Pink","Putih"][i%5]+", "+(i%2?"10.000 mAh":"5.000 mAh"),kata30[i],(i%7+1)+" hari lalu"];
+});
+let ti=0;
+function tampilPopup(){
+if(detail.style.display=="block"||info.style.display=="block")return;
+let t=testi[ti%30];ti++;
+popupisi.innerHTML=`<b>${t[0]}</b> - ${t[1]} | ${t[3].split(",")[0]}<br>⭐⭐⭐⭐⭐<br>"${t[4]}"`;
+popup.style.display="block";
+setTimeout(()=>popup.style.display="none",6000);
+}
+setTimeout(tampilPopup,3000);
+setInterval(tampilPopup,10000);
+let bi=1;
+setInterval(()=>{bi=bi%4+1;buktimuter.src="bukti"+bi+".jpg"},3000);
+function buka(m){pilih=produk.find(p=>p.merk==m);qty=1;warna="Orange";kapasitas="5.000 mAh";tipe=pilih.tipe[0];
+dimg.src=pilih.img;djudul.textContent=pilih.nama;detail.style.display="block";popup.style.display="none";gambar()}
+function gambar(){dwarnanama.textContent=warna;dtipenama.textContent=tipe;dqty.textContent=qty;dkapasitasnama.textContent=kapasitas;
+let harga=kapasitas=="10.000 mAh"?249000:149000;
+dharga.textContent="Rp"+harga.toLocaleString("id-ID");
+dhargalama.textContent=kapasitas=="10.000 mAh"?"Rp399.000":"Rp249.000";
+dtotal.textContent="Rp"+(harga*qty).toLocaleString("id-ID");
+dkapasitas.innerHTML=["5.000 mAh","10.000 mAh"].map(k=>`<button class="chip ${kapasitas==k?'on':''}" onclick="kapasitas='${k}';gambar()">${k} - ${k=="10.000 mAh"?"Rp249.000":"Rp149.000"}</button>`).join("");
+const w=[["Orange","#ff6a00"],["Hitam","#000"],["Biru","#245bff"],["Pink","#ff8fb3"],["Putih","#fff"]];
+dwarna.innerHTML=w.map(x=>`<span title="${x[0]}" class="warna ${warna==x[0]?'on':''}" style="background:${x[1]}" onclick="warna='${x[0]}';gambar()"></span>`).join("");
+dtipe.innerHTML=pilih.tipe.map(t=>`<button class="chip ${tipe==t?'on':''}" onclick="tipe='${t}';gambar()">${t}</button>`).join("")}
+function ubah(x){qty=Math.max(1,qty+x);gambar()}
+function tutup(){detail.style.display="none"}
+function bukaInfo(x){
+info.style.display="block";popup.style.display="none";clearInterval(slide);
+if(x=="transfer"){
+isinfo.innerHTML=`<h3>🧾 Bukti Transfer</h3>
+<p>Transfer aman kak, ini bukti pembayaran pembeli sebelumnya, fotonya muter sendiri kak:</p>
+<img id="slidebukti" src="bukti1.jpg" style="width:100%;border-radius:10px;background:#ddd">
+<p id="nomorbukti" style="text-align:center;color:#555">Bukti 1 dari 4</p>`;
+let i=1;
+slide=setInterval(()=>{i=i%4+1;slidebukti.src="bukti"+i+".jpg";nomorbukti.textContent="Bukti "+i+" dari 4"},3000);
+}
+if(x=="garansi")isinfo.innerHTML=`<h3>🛡️ Garansi Resmi 7 Hari</h3>
+<p>Barang rusak / tidak bisa ngecas dalam 7 hari sejak diterima, kami ganti baru kak. Chat WA kami ya kak.</p>`;
+if(x=="testimoni"){
+isinfo.innerHTML=`<h3>⭐ Testimoni 4.9/5</h3><p style="color:#555">640 pembeli sudah kasih penilaian</p>`+
+testi.map(k=>`
+<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #0001">
+<div style="display:flex;gap:10px;align-items:center">
+<div style="width:42px;height:42px;border-radius:50%;background:#00a651;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px">${k[0][0]}</div>
+<div><b>${k[0]}</b> <span style="color:#777">- ${k[1]}</span><br>
+<span style="color:#00a651;font-size:12px;font-weight:bold">✅ Pembelian Terverifikasi</span></div>
+<span style="margin-left:auto;color:#999;font-size:12px">${k[5]}</span>
+</div>
+<div>⭐⭐⭐⭐⭐</div>
+<p style="margin:8px 0">${k[4]}</p>
+<div style="display:flex;gap:10px;align-items:center;background:#f7f7f7;border-radius:10px;padding:8px">
+<img src="${k[2]}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:#ddd">
+<span style="font-size:13px;color:#555">Variasi: <b>${k[3]}</b></span>
+</div>
+<p style="color:#888;font-size:13px;margin:8px 0 0">👍 Membantu</p>
+</div>`).join("");
+}
+}
 function checkout(){
- let nama=document.getElementById("namaPembeli").value||"-";
- let alamat=document.getElementById("alamat").value||"-";
- let no="TGK"+Date.now().toString().slice(-6);
- document.getElementById("struk").innerHTML=
- `<div style="border:1px dashed #999;border-radius:12px;padding:14px;margin-top:14px">
- <b>Bukti Pembelian</b><br>No. Pesanan: ${no}<br>Tanggal: ${new Date().toLocaleString("id-ID")}<br>
- Nama: ${nama}<br>Produk: Case Powerbank ${pilihProduk}<br>Warna: ${pilihWarna}<br>
- <b>Total: Rp149.000</b></div>`;
- let pesan=`Halo kak, saya mau beli%0ANo. Pesanan: ${no}%0ANama: ${nama}%0AAlamat: ${alamat}%0AProduk: Case Powerbank ${pilihProduk}%0AWarna: ${pilihWarna}%0ATotal: Rp149.000`;
- setTimeout(()=>location.href=`https://wa.me/${WA}?text=${pesan}`,800);}
-
-const testi=[
-["Rina Amelia","Makassar","Bagus banget kak, charging cepat, lampu indikatornya nyala jelas."],
-["Budi Santoso","Jakarta","Mantap, nggak perlu bawa powerbank terpisah lagi. Pengiriman cepat."],
-["Sari Dewi","Surabaya","Suka warna orange-nya, bahannya bagus nggak licin."]];
-testi.forEach(t=>{
- document.getElementById("daftarTesti").innerHTML+=
- `<div class="testi"><b>${t[0]}</b> <span style="color:#888">- ${t[1]}</span>
- <p>⭐⭐⭐⭐⭐</p><p>${t[2]}</p>
- <span style="color:green">✓ Pembelian Terverifikasi</span></div>`;});
-
-const komentar=[
-["Rina","Makassar","Vivo","Bagus banget kak, charging cepat."],
-["Budi","Jakarta","Samsung","Mantap, nggak perlu bawa powerbank lagi."],
-["Sari","Surabaya","iPhone","Suka warna orange-nya, bahannya bagus."],
-["Andi","Makassar","Xiaomi","Sudah sampai kak, cepat ngisinya."],
-["Dewi","Bandung","Oppo","Tipis kayak case biasa, nggak berat."],
-["Fajar","Medan","Vivo","Lampu indikatornya jelas banget."],
-["Putri","Semarang","Samsung","Pengiriman cepat, packing aman kak."],
-["Rizki","Palembang","Xiaomi","Baru tekan tombol langsung ngecas."],
-["Ayu","Denpasar","iPhone","Warnanya cantik, sesuai foto kak."],
-["Dimas","Yogyakarta","Oppo","Baterai HP jadi awet seharian."],
-["Nina","Makassar","Samsung","Sudah beli 2 buat suami juga kak."],
-["Eko","Jakarta","Vivo","Nggak panas pas dipakai ngecas."],
-["Lia","Surabaya","Xiaomi","Ringan banget, nggak bikin pegal."],
-["Hendra","Balikpapan","iPhone","Kualitasnya premium kak, puas."],
-["Maya","Bandung","Oppo","Admin fast respon, barang original."],
-["Agus","Makassar","Xiaomi","78% cepat banget naiknya kak."],
-["Tika","Medan","Vivo","Case-nya pas, nggak longgar."],
-["Bayu","Semarang","Samsung","Tombolnya empuk, gampang ditekan."],
-["Intan","Palembang","iPhone","Sudah coba, beneran ngecas kak."],
-["Yusuf","Denpasar","Oppo","Harga segini worth it banget."],
-["Rani","Yogyakarta","Vivo","Teman-teman pada nanya beli di mana."],
-["Galih","Jakarta","Xiaomi","Nggak perlu kabel ribet lagi kak."],
-["Sinta","Surabaya","Samsung","Maroon-nya elegan banget kak."],
-["Fikri","Makassar","iPhone","Sudah seminggu pakai, aman kak."],
-["Wulan","Bandung","Vivo","Birunya bagus, nggak norak."],
-["Rudi","Medan","Oppo","Garansinya jelas, jadi tenang."],
-["Fitri","Semarang","Xiaomi","Bukti transfernya asli, toko amanah."],
-["Arif","Palembang","Samsung","Order pagi, sore sudah dikirim."],
-["Dina","Denpasar","iPhone","Nggak licin di tangan kak."],
-["Ilham","Makassar","Vivo","Recommended banget toko ini kak."]];
-let i=0;
-function tampilKomentar(){
- let k=komentar[i%komentar.length];i++;
- document.getElementById("popup").innerHTML=
- `<b style="color:green">✓ Pembelian Terverifikasi</b><br>
- <b>${k[0]}</b> <span style="color:#888">- ${k[1]} | Case ${k[2]}</span>
- <p style="margin:2px 0;font-size:11px">⭐⭐⭐⭐⭐</p><span>"${k[3]}"</span>`;}
-tampilKomentar();
-setInterval(tampilKomentar,10000);
+if(!nama.value||!hp.value||!alamat.value){alert("Isi Nama, No HP, dan Alamat dulu ya kak");return}
+let harga=(kapasitas=="10.000 mAh"?249000:149000)*qty;
+location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(`Halo kak, saya mau beli:\n${pilih.nama}\nKapasitas: ${kapasitas}\nWarna: ${warna}\nTipe HP: ${tipe}\nJumlah: ${qty}\nTotal: Rp${harga.toLocaleString("id-ID")}\nDikirim dari Karanganyar\n\nNama Penerima: ${nama.value}\nNo HP: ${hp.value}\nAlamat: ${alamat.value}`)}
 </script></body></html>
