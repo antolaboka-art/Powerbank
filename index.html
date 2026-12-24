@@ -113,13 +113,14 @@ const kota30=["Surabaya","Solo","Karanganyar","Semarang","Yogyakarta","Jakarta",
 const kata30=["Suka warna orange-nya, bahannya bagus.","Case-nya bagus kak, ngecasnya cepat, warnanya lucu.","Pengiriman cepat, barang sesuai, recommended kak.","Sudah 2 kali beli di sini, amanah kak.","Baterainya awet, HP jadi nggak lowbat lagi kak.","Pas banget di HP, nggak longgar sama sekali.","Bahannya lembut, enak digenggam, nggak licin.","Ngecasnya cepat, sehari cukup sekali cas kak.","Packing rapi, ada bubble wrap, aman kak.","Warnanya cantik, sesuai foto kak.","Admin fast respon, dibantu pilih tipe HP kak.","Sudah dicoba seminggu, baterai nambah beneran kak.","Buat kerja di luar enak, nggak takut lowbat.","Harganya worth it, kualitasnya bagus kak.","Tombolnya empuk, lubangnya presisi semua kak.","Anak saya suka, warnanya lucu banget kak.","Awalnya ragu, ternyata beneran bisa ngecas kak.","Kirim dari Karanganyar cepat sampai kak.","Case-nya nggak bikin HP panas kak.","Sudah beli buat suami juga, puas kak.","Baterai 10.000 mAh awet banget kak.","Nggak berat, tetap nyaman di kantong kak.","Garansinya jelas, toko amanah kak.","Foto sama aslinya sama persis kak.","Ngecas sambil dipakai tetap aman kak.","Recommended buat yang sering di jalan kak.","Barangnya ori, segelnya rapi kak.","Pelayanan ramah, pengiriman kilat kak.","Sudah langganan di toko ini kak.","Puas banget, bintang 5 buat toko ini kak."];
 const testi=nama30.map((n,i)=>{
 let p=produk[i%produk.length];
-return[n,kota30[i],p.img,"Case "+p.merk+", "+["Orange","Hitam","Biru","Pink","Putih"][i%5]+", "+(i%2?"10.000 mAh":"5.000 mAh"),kata30[i],(i%7+1)+" hari lalu"];
+let wrn=["orange","hitam","biru","pink","putih"][i%5];
+return[n,kota30[i],p.img,wrn+" - "+p.tipe[i%p.tipe.length],kata30[i],(i%5+1)+" bulan lalu"];
 });
 let ti=0;
 function tampilPopup(){
 if(detail.style.display=="block"||info.style.display=="block")return;
 let t=testi[ti%30];ti++;
-popupisi.innerHTML=`<b>${t[0]}</b> - ${t[1]} | ${t[3].split(",")[0]}<br>⭐⭐⭐⭐⭐<br>"${t[4]}"`;
+popupisi.innerHTML=`<b>${t[0]}</b> - ${t[1]}<br>⭐⭐⭐⭐⭐<br>"${t[4]}"`;
 popup.style.display="block";
 setTimeout(()=>popup.style.display="none",6000);
 }
@@ -154,22 +155,21 @@ if(x=="garansi")isinfo.innerHTML=`<h3>🛡️ Garansi Resmi 7 Hari</h3>
 <p>Barang rusak / tidak bisa ngecas dalam 7 hari sejak diterima, kami ganti baru kak. Chat WA kami ya kak.</p>`;
 if(x=="testimoni"){
 isinfo.innerHTML=`<h3>⭐ Testimoni 4.9/5</h3><p style="color:#555">640 pembeli sudah kasih penilaian</p>`+
-testi.map(k=>`
-<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #0001">
+testi.map(k=>{
+let sensor=k[0][0]+"***"+k[0][k[0].length-1];
+return `
+<div style="background:#fff;border-bottom:1px solid #eee;padding:16px 4px">
 <div style="display:flex;gap:10px;align-items:center">
-<div style="width:42px;height:42px;border-radius:50%;background:#00a651;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px">${k[0][0]}</div>
-<div><b>${k[0]}</b> <span style="color:#777">- ${k[1]}</span><br>
-<span style="color:#00a651;font-size:12px;font-weight:bold">✅ Pembelian Terverifikasi</span></div>
-<span style="margin-left:auto;color:#999;font-size:12px">${k[5]}</span>
+<div style="width:42px;height:42px;border-radius:50%;background:#e5e5e5;color:#aaa;display:flex;align-items:center;justify-content:center;font-size:24px">👤</div>
+<b>${sensor}</b>
+<span style="margin-left:auto;color:#999">⋮</span>
 </div>
-<div>⭐⭐⭐⭐⭐</div>
-<p style="margin:8px 0">${k[4]}</p>
-<div style="display:flex;gap:10px;align-items:center;background:#f7f7f7;border-radius:10px;padding:8px">
-<img src="${k[2]}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:#ddd">
-<span style="font-size:13px;color:#555">Variasi: <b>${k[3]}</b></span>
-</div>
-<p style="color:#888;font-size:13px;margin:8px 0 0">👍 Membantu</p>
-</div>`).join("");
+<div style="margin-top:8px"><span style="color:#ffc107;font-size:18px">★★★★★</span> <span style="color:#777">${k[5]}</span></div>
+<p style="color:#777;margin:6px 0">Varian: ${k[3]}</p>
+<p style="margin:8px 0;font-size:16px;line-height:1.5">${k[4]}</p>
+<img src="${k[2]}" style="width:120px;height:160px;object-fit:cover;background:#ddd;display:block">
+<p style="color:#555;margin:12px 0 0">👍 Membantu</p>
+</div>`}).join("");
 }
 }
 function checkout(){
