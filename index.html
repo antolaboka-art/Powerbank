@@ -4,19 +4,21 @@
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f5f5f5}
 header{background:#00a651;color:#fff;padding:14px;font-weight:bold;font-size:20px;position:sticky;top:0;z-index:5}
-video{width:100%;height:520px;object-fit:cover;background:#000}
+video{width:100%;height:560px;object-fit:cover;background:#000}
 .cats{display:flex;gap:4px;padding:14px 6px;background:#fff}
 .cat{text-align:center;font-size:11px;flex:1;cursor:pointer}
 .logo{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003;display:flex;align-items:center;justify-content:center;font-weight:800;margin:auto}
 .semua{background:#00a651;color:#fff;font-size:22px}.vivo{color:#415fff;font-style:italic}
 .samsung{color:#1428a0;font-size:9px}.mi{background:#ff6900;color:#fff;border-radius:14px}
 .oppo{color:#1db954}.apple{font-size:10px;color:#000}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
-.card{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer}
-.card img{width:100%;height:170px;object-fit:cover;background:#eee}
-.card div{padding:10px}.price{color:#00a651;font-weight:bold;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;align-items:stretch}
+.card{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card img{width:100%;height:200px;object-fit:contain;object-position:center;background:#fff;display:block;padding:6px}
+.card div{padding:10px;display:flex;flex-direction:column;flex:1}
+.card p{min-height:62px;margin:0 0 6px}
+.price{color:#00a651;font-weight:bold;font-size:18px}
 .old{color:#888;text-decoration:line-through;font-size:13px}
-.buy{background:#00a651;color:#fff;border:0;width:100%;padding:10px;border-radius:8px;font-weight:bold}
+.buy{background:#00a651;color:#fff;border:0;width:100%;padding:10px;border-radius:8px;font-weight:bold;margin-top:auto}
 #detail{display:none;position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;padding-bottom:90px}
 #detail img.main{width:100%;height:360px;object-fit:contain;background:#fff}
 .pad{padding:14px}.back{background:#00a651;color:#fff;padding:14px;font-weight:bold;cursor:pointer}
@@ -103,9 +105,9 @@ let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh",slide;
 function tampil(f){grid.innerHTML=produk.filter(p=>f=="Semua"||p.merk==f).map(p=>
 `<div class="card" onclick="buka('${p.merk}')"><img src="${p.img}"><div>
 <p>${p.nama}</p>
-<span class="old">Rp249.000</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span>
-<div class="price" style="color:#ff5a00;font-size:22px">Rp149.000</div>
-<p style="color:#777;margin:6px 0">⭐ 4.9 | Terjual 640</p>
+<span><span class="old">Rp249.000</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span></span>
+<div class="price" style="color:#ff5a00;font-size:22px;padding:0">Rp149.000</div>
+<p style="color:#777;margin:6px 0;min-height:auto">⭐ 4.9 | Terjual 640</p>
 <button class="buy">Beli</button></div></div>`).join("")}
 tampil("Semua");
 const nama30=["Sari","Rina","Budi","Dewi","Andi","Putri","Agus","Maya","Rudi","Sinta","Dian","Fajar","Lina","Yoga","Tia","Bambang","Nia","Rizki","Wulan","Hendra","Fitri","Dedi","Ayu","Ilham","Ratna","Joko","Mega","Arif","Lestari","Bagus"];
@@ -113,13 +115,14 @@ const kota30=["Surabaya","Solo","Karanganyar","Semarang","Yogyakarta","Jakarta",
 const kata30=["Suka warna orange-nya, bahannya bagus.","Case-nya bagus kak, ngecasnya cepat, warnanya lucu.","Pengiriman cepat, barang sesuai, recommended kak.","Sudah 2 kali beli di sini, amanah kak.","Baterainya awet, HP jadi nggak lowbat lagi kak.","Pas banget di HP, nggak longgar sama sekali.","Bahannya lembut, enak digenggam, nggak licin.","Ngecasnya cepat, sehari cukup sekali cas kak.","Packing rapi, ada bubble wrap, aman kak.","Warnanya cantik, sesuai foto kak.","Admin fast respon, dibantu pilih tipe HP kak.","Sudah dicoba seminggu, baterai nambah beneran kak.","Buat kerja di luar enak, nggak takut lowbat.","Harganya worth it, kualitasnya bagus kak.","Tombolnya empuk, lubangnya presisi semua kak.","Anak saya suka, warnanya lucu banget kak.","Awalnya ragu, ternyata beneran bisa ngecas kak.","Kirim dari Karanganyar cepat sampai kak.","Case-nya nggak bikin HP panas kak.","Sudah beli buat suami juga, puas kak.","Baterai 10.000 mAh awet banget kak.","Nggak berat, tetap nyaman di kantong kak.","Garansinya jelas, toko amanah kak.","Foto sama aslinya sama persis kak.","Ngecas sambil dipakai tetap aman kak.","Recommended buat yang sering di jalan kak.","Barangnya ori, segelnya rapi kak.","Pelayanan ramah, pengiriman kilat kak.","Sudah langganan di toko ini kak.","Puas banget, bintang 5 buat toko ini kak."];
 const testi=nama30.map((n,i)=>{
 let p=produk[i%produk.length];
-return[n,kota30[i],p.img,"Case "+p.merk+", "+["Orange","Hitam","Biru","Pink","Putih"][i%5]+", "+(i%2?"10.000 mAh":"5.000 mAh"),kata30[i],(i%7+1)+" hari lalu"];
+let wrn=["orange","hitam","biru","pink","putih"][i%5];
+return[n,kota30[i],"testi1.jpg",wrn+" - "+p.tipe[i%p.tipe.length],kata30[i],(i%5+1)+" bulan lalu"];
 });
 let ti=0;
 function tampilPopup(){
 if(detail.style.display=="block"||info.style.display=="block")return;
 let t=testi[ti%30];ti++;
-popupisi.innerHTML=`<b>${t[0]}</b> - ${t[1]} | ${t[3].split(",")[0]}<br>⭐⭐⭐⭐⭐<br>"${t[4]}"`;
+popupisi.innerHTML=`<b>${t[0]}</b> - ${t[1]}<br>⭐⭐⭐⭐⭐<br>"${t[4]}"`;
 popup.style.display="block";
 setTimeout(()=>popup.style.display="none",6000);
 }
@@ -154,22 +157,21 @@ if(x=="garansi")isinfo.innerHTML=`<h3>🛡️ Garansi Resmi 7 Hari</h3>
 <p>Barang rusak / tidak bisa ngecas dalam 7 hari sejak diterima, kami ganti baru kak. Chat WA kami ya kak.</p>`;
 if(x=="testimoni"){
 isinfo.innerHTML=`<h3>⭐ Testimoni 4.9/5</h3><p style="color:#555">640 pembeli sudah kasih penilaian</p>`+
-testi.map(k=>`
-<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #0001">
+testi.map(k=>{
+let sensor=k[0][0]+"***"+k[0][k[0].length-1];
+return `
+<div style="background:#fff;border-bottom:1px solid #eee;padding:16px 4px">
 <div style="display:flex;gap:10px;align-items:center">
-<div style="width:42px;height:42px;border-radius:50%;background:#00a651;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px">${k[0][0]}</div>
-<div><b>${k[0]}</b> <span style="color:#777">- ${k[1]}</span><br>
-<span style="color:#00a651;font-size:12px;font-weight:bold">✅ Pembelian Terverifikasi</span></div>
-<span style="margin-left:auto;color:#999;font-size:12px">${k[5]}</span>
+<div style="width:42px;height:42px;border-radius:50%;background:#e5e5e5;color:#aaa;display:flex;align-items:center;justify-content:center;font-size:24px">👤</div>
+<b>${sensor}</b>
+<span style="margin-left:auto;color:#999">⋮</span>
 </div>
-<div>⭐⭐⭐⭐⭐</div>
-<p style="margin:8px 0">${k[4]}</p>
-<div style="display:flex;gap:10px;align-items:center;background:#f7f7f7;border-radius:10px;padding:8px">
-<img src="${k[2]}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:#ddd">
-<span style="font-size:13px;color:#555">Variasi: <b>${k[3]}</b></span>
-</div>
-<p style="color:#888;font-size:13px;margin:8px 0 0">👍 Membantu</p>
-</div>`).join("");
+<div style="margin-top:8px"><span style="color:#ffc107;font-size:18px">★★★★★</span> <span style="color:#777">${k[5]}</span></div>
+<p style="color:#777;margin:6px 0">Varian: ${k[3]}</p>
+<p style="margin:8px 0;font-size:16px;line-height:1.5">${k[4]}</p>
+<img src="${k[2]}" style="width:120px;height:160px;object-fit:cover;background:#ddd;display:block">
+<p style="color:#555;margin:12px 0 0">👍 Membantu</p>
+</div>`}).join("");
 }
 }
 function checkout(){
