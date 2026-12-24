@@ -114,9 +114,7 @@ const nama30=["Sari","Rina","Budi","Dewi","Andi","Putri","Agus","Maya","Rudi","S
 const kota30=["Surabaya","Solo","Karanganyar","Semarang","Yogyakarta","Jakarta","Bandung","Sukoharjo","Klaten","Boyolali","Sragen","Wonogiri","Magelang","Purwokerto","Malang","Kediri","Madiun","Pekalongan","Tegal","Cirebon","Bekasi","Depok","Bogor","Tangerang","Medan","Palembang","Makassar","Denpasar","Pontianak","Balikpapan"];
 const kata30=["Suka warna orange-nya, bahannya bagus.","Case-nya bagus kak, ngecasnya cepat, warnanya lucu.","Pengiriman cepat, barang sesuai, recommended kak.","Sudah 2 kali beli di sini, amanah kak.","Baterainya awet, HP jadi nggak lowbat lagi kak.","Pas banget di HP, nggak longgar sama sekali.","Bahannya lembut, enak digenggam, nggak licin.","Ngecasnya cepat, sehari cukup sekali cas kak.","Packing rapi, ada bubble wrap, aman kak.","Warnanya cantik, sesuai foto kak.","Admin fast respon, dibantu pilih tipe HP kak.","Sudah dicoba seminggu, baterai nambah beneran kak.","Buat kerja di luar enak, nggak takut lowbat.","Harganya worth it, kualitasnya bagus kak.","Tombolnya empuk, lubangnya presisi semua kak.","Anak saya suka, warnanya lucu banget kak.","Awalnya ragu, ternyata beneran bisa ngecas kak.","Kirim dari Karanganyar cepat sampai kak.","Case-nya nggak bikin HP panas kak.","Sudah beli buat suami juga, puas kak.","Baterai 10.000 mAh awet banget kak.","Nggak berat, tetap nyaman di kantong kak.","Garansinya jelas, toko amanah kak.","Foto sama aslinya sama persis kak.","Ngecas sambil dipakai tetap aman kak.","Recommended buat yang sering di jalan kak.","Barangnya ori, segelnya rapi kak.","Pelayanan ramah, pengiriman kilat kak.","Sudah langganan di toko ini kak.","Puas banget, bintang 5 buat toko ini kak."];
 const testi=nama30.map((n,i)=>{
-let p=produk[i%produk.length];
-let wrn=["orange","hitam","biru","pink","putih"][i%5];
-return[n,kota30[i],"testi"+((i%12)+1)+".jpg",wrn+" - "+p.tipe[i%p.tipe.length],kata30[i],(i%5+1)+" bulan lalu"];
+return[n,kota30[i],"testi"+((i%12)+1)+".jpg","",kata30[i],(i%5+1)+" bulan lalu"];
 });
 let ti=0;
 function tampilPopup(){
@@ -167,9 +165,8 @@ return `
 <span style="margin-left:auto;color:#999">⋮</span>
 </div>
 <div style="margin-top:8px"><span style="color:#ffc107;font-size:18px">★★★★★</span> <span style="color:#777">${k[5]}</span></div>
-<p style="color:#777;margin:6px 0">Varian: ${k[3]}</p>
 <p style="margin:8px 0;font-size:16px;line-height:1.5">${k[4]}</p>
-<img src="${k[2]}" style="width:90px;height:120px;object-fit:cover;background:#ddd;display:block;border-radius:6px">
+<img src="${k[2]}" style="width:75px;height:100px;object-fit:cover;background:#ddd;display:block;border-radius:6px">
 <p style="color:#555;margin:12px 0 0">👍 Membantu</p>
 </div>`}).join("");
 }
