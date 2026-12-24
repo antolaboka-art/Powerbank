@@ -116,7 +116,7 @@ const kata30=["Suka warna orange-nya, bahannya bagus.","Case-nya bagus kak, ngec
 const testi=nama30.map((n,i)=>{
 let p=produk[i%produk.length];
 let wrn=["orange","hitam","biru","pink","putih"][i%5];
-return[n,kota30[i],"testi1.jpg",wrn+" - "+p.tipe[i%p.tipe.length],kata30[i],(i%5+1)+" bulan lalu"];
+return[n,kota30[i],"testi"+((i%12)+1)+".jpg",wrn+" - "+p.tipe[i%p.tipe.length],kata30[i],(i%5+1)+" bulan lalu"];
 });
 let ti=0;
 function tampilPopup(){
@@ -169,7 +169,7 @@ return `
 <div style="margin-top:8px"><span style="color:#ffc107;font-size:18px">★★★★★</span> <span style="color:#777">${k[5]}</span></div>
 <p style="color:#777;margin:6px 0">Varian: ${k[3]}</p>
 <p style="margin:8px 0;font-size:16px;line-height:1.5">${k[4]}</p>
-<img src="${k[2]}" style="width:120px;height:160px;object-fit:cover;background:#ddd;display:block">
+<img src="${k[2]}" style="width:90px;height:120px;object-fit:cover;background:#ddd;display:block;border-radius:6px">
 <p style="color:#555;margin:12px 0 0">👍 Membantu</p>
 </div>`}).join("");
 }
