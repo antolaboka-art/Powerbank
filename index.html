@@ -15,7 +15,7 @@ video{width:100%;height:470px;object-fit:cover;background:#000;display:block}
 .card{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
 .card img{width:100%;height:200px;object-fit:contain;background:#fff;display:block;padding:6px}
 .card div{padding:10px;display:flex;flex-direction:column;flex:1}
-.card p{min-height:62px;margin:0 0 6px}
+.card p{min-height:82px;margin:0 0 6px;line-height:1.35}
 .price{color:#00a651;font-weight:bold;font-size:18px}
 .old{color:#888;text-decoration:line-through;font-size:13px}
 .buy{background:#00a651;color:#fff;border:0;width:100%;padding:10px;border-radius:8px;font-weight:bold;margin-top:auto}
@@ -101,7 +101,7 @@ Vivo:{Orange:"IMG-20261226-WA0074.webp",Hitam:"IMG-20261226-WA0075.webp",Biru:"v
 Samsung:{Orange:"IMG-20261226-WA0080.webp",Hitam:"IMG-20261226-WA0081.webp",Biru:"IMG-20261226-WA0082.webp",Pink:"IMG-20261226-WA0083.webp",Putih:"IMG-20261226-WA0084.webp",Hijau:"samsung.jpg",Merah:"IMG-20261226-WA0085.webp"},
 iPhone:{Orange:"iphone.jpg",Hitam:"IMG-20261226-WA0086.webp",Biru:"IMG-20261226-WA0087.webp",Pink:"IMG-20261226-WA0088.webp",Putih:"IMG-20261226-WA0089.webp",Hijau:"IMG-20261226-WA0093.webp",Merah:"IMG-20261226-WA0091.webp"},
 Oppo:{Orange:"IMG-20261226-WA0042.webp",Hitam:"IMG-20261226-WA0038.webp",Biru:"IMG-20261226-WA0040.webp",Pink:"IMG-20261226-WA0041.webp",Putih:"IMG-20261226-WA0039.webp",Hijau:"IMG-20261226-WA0043.webp",Merah:"oppo.jpg"},
-"Semua Tipe":{Orange:"IMG-20261226-WA0042.webp",Hitam:"IMG-20261226-WA0042.webp",Biru:"IMG-20261226-WA0042.webp",Pink:"IMG-20261226-WA0042.webp",Putih:"IMG-20261226-WA0042.webp",Hijau:"IMG-20261226-WA0042.webp",Merah:"IMG-20261226-WA0042.webp"}
+"Semua Tipe":{Orange:"1798226696836.jpg",Hitam:"1798226696836.jpg",Biru:"1798226696836.jpg",Pink:"1798226696836.jpg",Putih:"1798226696836.jpg",Hijau:"1798226696836.jpg",Merah:"1798226696836.jpg"}
 };
 const produk=[
 {nama:"Case Powerbank VIVO - Battery Case",merk:"Vivo",warnaAwal:"Biru",img:fotoWarna.Vivo.Biru,rating:"4.9",terjual:640,stok:87,tipe:["VIVO Y02","VIVO Y03","VIVO Y16","VIVO Y17s","VIVO Y18","VIVO Y22","VIVO Y27","VIVO Y28","VIVO Y36","VIVO Y100","VIVO V25","VIVO V27","VIVO V29","VIVO V30","VIVO V40"]},
@@ -121,8 +121,8 @@ let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
 function tampil(f){grid.innerHTML=produk.filter(p=>f=="Semua"||p.merk==f).map(p=>{
 let h=hargaProduk(p.merk,"5.000 mAh");
 let lama=p.merk=="iPhone"?"Rp399.000":"Rp249.000";
-let rating=p.manual?"":`<p style="color:#777;margin:6px 0;min-height:auto">⭐ ${p.rating} | Terjual ${p.terjual}</p>`;
-let judul=p.manual?p.nama+`<br><b style="color:#000;font-size:17px">Tersedia Semua Tipe</b>`:p.nama;
+let rating=p.manual?`<p style="color:#000;margin:6px 0;min-height:auto;font-size:13px;line-height:1.6"><b>Tipe HP Kamu Pasti Ada</b><br>✅ Semua merk bisa order<br>✅ Tulis tipe HP kamu aja<br>✅ Garansi 7 hari, rusak ganti baru<br>✅ Kirim hari ini dari Karanganyar</p>`:`<p style="color:#777;margin:6px 0;min-height:auto">⭐ ${p.rating} | Terjual ${p.terjual}</p>`;
+let judul=p.manual?`Case Powerbank<br><b style="color:#000;font-size:17px">Tersedia Semua Tipe</b>`:p.nama;
 return `<div class="card" onclick="buka('${p.merk}')"><img src="${p.img}"><div>
 <p>${judul}</p>
 <span><span class="old">${lama}</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span></span>
@@ -146,7 +146,7 @@ setTimeout(()=>popup.style.display="none",6000);
 setTimeout(tampilPopup,3000);setInterval(tampilPopup,10000);
 function buka(m){videoutama.pause();pilih=produk.find(p=>p.merk==m);qty=1;warna=pilih.warnaAwal;kapasitas="5.000 mAh";tipe=pilih.manual?"":pilih.tipe[0];
 dimg.src=fotoWarna[pilih.merk][warna];djudul.textContent=pilih.nama;
-ddeskripsi.textContent=pilih.manual?"Tipe HP kamu belum ada di produk lain? Tenang kak, order di sini aja kak. Tulis merk dan tipe HP kamu, nanti kami siapkan sesuai tipe HP kamu kak. Pilih warna dan kapasitasnya ya kak.":"Case charger powerbank, material silikon lembut, presisi & aman.";
+ddeskripsi.textContent=pilih.manual?"Tipe HP kamu belum ada di produk lain? Tenang kak, order di sini aja kak. Tulis merk dan tipe HP kamu, nanti kami siapkan sesuai tipe HP kamu kak. Pilih warna dan kapasitasnya ya kak. Jangan khawatir kak, semua tipe kami siapkan kak. Kalau ragu, tulis aja tipe HP-nya, nanti kami cek dan siapkan yang paling pas buat HP kamu kak.":"Case charger powerbank, material silikon lembut, presisi & aman.";
 drating.style.display=pilih.manual?"none":"block";
 drating.innerHTML=`⭐ ${pilih.rating} &nbsp;|&nbsp; Terjual ${pilih.terjual} &nbsp;|&nbsp; Stok <b style="color:#00a651">${pilih.stok}</b>`;
 detail.style.display="block";popup.style.display="none";gambar()}
