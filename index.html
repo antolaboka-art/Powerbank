@@ -34,8 +34,8 @@ input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border
 #popup{display:none;position:fixed;left:12px;bottom:12px;background:#fff;border-radius:14px;box-shadow:0 4px 20px #0004;padding:12px 34px 12px 12px;z-index:30;max-width:300px;font-size:14px}
 </style></head><body>
 <header>🛍️ Powerbank Indonesia</header>
-<video src="video2.mp4" autoplay muted loop playsinline></video>
-<video src="video.mp4" autoplay muted loop playsinline></video>
+<video id="videoutama" src="video2.mp4" autoplay muted loop playsinline controls onclick="this.muted=false;this.volume=1;this.play()"></video>
+<div onclick="videoutama.muted=false;videoutama.volume=1;videoutama.play()" style="background:#00a651;color:#fff;text-align:center;padding:12px;font-weight:bold;cursor:pointer">🔊 Pencet di sini buat dengar suara</div>
 <div style="display:flex;background:#fff;margin:10px;border-radius:14px;padding:16px 4px;text-align:center;box-shadow:0 2px 8px #0001;font-size:14px;line-height:1.4">
 <div style="flex:1;cursor:pointer" onclick="bukaInfo('video')"><span style="font-size:26px">🎥</span><br><b>Video</b><br><span style="color:#555;font-size:12px">Lihat Produk</span></div>
 <div style="flex:1;cursor:pointer" onclick="bukaInfo('garansi')"><span style="font-size:26px">🛡️</span><br><b>Garansi Resmi</b><br><span style="color:#555;font-size:12px">7 Hari</span></div>
