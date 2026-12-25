@@ -183,4 +183,7 @@ function checkout(){
 if(!nama.value||!hp.value||!alamat.value){alert("Isi Nama, No HP, dan Alamat dulu ya kak");return}
 let harga=hargaProduk(pilih.merk,kapasitas)*qty;
 location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(`Halo kak, saya mau beli:\n${pilih.nama}\nKapasitas: ${kapasitas}\nWarna: ${warna}\nTipe HP: ${tipe}\nJumlah: ${qty}\nTotal: Rp${harga.toLocaleString("id-ID")}\nDikirim dari Karanganyar\n\nNama Penerima: ${nama.value}\nNo HP: ${hp.value}\nAlamat: ${alamat.value}`)}
-</script></body></html>
+</script></body><script>
+const fotoWarna={Orange:'IMG-20261226-WA0042.webp',Hitam:'IMG-20261226-WA0038.webp',Biru:'IMG-20261226-WA0040.webp',Pink:'IMG-20261226-WA0041.webp',Putih:'IMG-20261226-WA0039.webp',Hijau:'IMG-20261226-WA0043.webp',Merah:'oppo.jpg'};
+document.addEventListener('click',function(e){let t=e.target.textContent.trim();for(let w in fotoWarna){if(t.startsWith(w)){document.getElementById('dimg').src=fotoWarna[w];}}});
+</script></html>
