@@ -95,12 +95,19 @@ if(suaraNyala)videoutama.muted=false;
 videoutama.play();
 }
 const WA="6285821931604";
+const fotoWarna={
+Xiaomi:{Orange:"IMG-20261226-WA0068.webp",Biru:"IMG-20261226-WA0069.webp",Pink:"IMG-20261226-WA0070.webp",Putih:"IMG-20261226-WA0071.webp",Hijau:"IMG-20261226-WA0072.webp",Merah:"IMG-20261226-WA0073.webp"},
+Vivo:{Orange:"IMG-20261226-WA0074.webp",Hitam:"IMG-20261226-WA0075.webp",Pink:"IMG-20261226-WA0076.webp",Putih:"IMG-20261226-WA0077.webp",Hijau:"IMG-20261226-WA0078.webp",Merah:"IMG-20261226-WA0079.webp"},
+Samsung:{Orange:"IMG-20261226-WA0080.webp",Hitam:"IMG-20261226-WA0081.webp",Biru:"IMG-20261226-WA0082.webp",Pink:"IMG-20261226-WA0083.webp",Putih:"IMG-20261226-WA0084.webp",Merah:"IMG-20261226-WA0085.webp"},
+iPhone:{Hitam:"IMG-20261226-WA0086.webp",Biru:"IMG-20261226-WA0087.webp",Pink:"IMG-20261226-WA0088.webp",Putih:"IMG-20261226-WA0089.webp",Merah:"IMG-20261226-WA0091.webp",Hijau:"IMG-20261226-WA0093.webp"},
+Oppo:{Orange:"IMG-20261226-WA0042.webp",Hitam:"IMG-20261226-WA0038.webp",Biru:"IMG-20261226-WA0040.webp",Pink:"IMG-20261226-WA0041.webp",Putih:"IMG-20261226-WA0039.webp",Hijau:"IMG-20261226-WA0043.webp",Merah:"oppo.jpg"}
+};
 const produk=[
-{nama:"Case Powerbank VIVO - Battery Case",merk:"Vivo",img:"vivo.jpg",rating:"4.9",terjual:640,stok:87,tipe:["VIVO Y02","VIVO Y03","VIVO Y16","VIVO Y17s","VIVO Y18","VIVO Y22","VIVO Y27","VIVO Y28","VIVO Y36","VIVO Y100","VIVO V25","VIVO V27","VIVO V29","VIVO V30","VIVO V40"]},
-{nama:"Case Powerbank SAMSUNG - Battery Case",merk:"Samsung",img:"samsung.jpg",rating:"4.8",terjual:512,stok:64,tipe:["SAMSUNG A05","SAMSUNG A05s","SAMSUNG A15","SAMSUNG A25","SAMSUNG A35","SAMSUNG A54","SAMSUNG A55","SAMSUNG M15","SAMSUNG M34","SAMSUNG S21","SAMSUNG S22","SAMSUNG S23","SAMSUNG S23 FE","SAMSUNG S24","SAMSUNG S24 FE"]},
-{nama:"Case Powerbank XIAOMI - Battery Case",merk:"Xiaomi",img:"xiaomi.jpg",rating:"4.9",terjual:728,stok:93,tipe:["REDMI 12","REDMI 13C","REDMI 14C","REDMI NOTE 12","REDMI NOTE 13","REDMI NOTE 13 PRO","REDMI NOTE 14","POCO C65","POCO M6","POCO X5","POCO X6","POCO F5","POCO F6","XIAOMI 13","XIAOMI 14"]},
-{nama:"Case Powerbank OPPO - Battery Case",merk:"Oppo",img:"oppo.jpg",rating:"4.7",terjual:389,stok:58,tipe:["OPPO A18","OPPO A38","OPPO A58","OPPO A60","OPPO A78","OPPO A79","OPPO A98","OPPO A3 PRO","OPPO RENO 8","OPPO RENO 10","OPPO RENO 11","OPPO RENO 12","OPPO RENO 12 F","OPPO FIND X7","OPPO FIND X8"]},
-{nama:"Case Powerbank iPHONE - Battery Case",merk:"iPhone",img:"iphone.jpg",rating:"5.0",terjual:856,stok:71,tipe:["iPHONE X","iPHONE XR","iPHONE 11","iPHONE 11 PRO MAX","iPHONE 12","iPHONE 12 PRO MAX","iPHONE 13","iPHONE 13 PRO MAX","iPHONE 14","iPHONE 14 PRO MAX","iPHONE 15","iPHONE 15 PRO MAX","iPHONE 16","iPHONE 16 PRO MAX","iPHONE 17","iPHONE 17 AIR","iPHONE 17 PRO","iPHONE 17 PRO MAX"]}
+{nama:"Case Powerbank VIVO - Battery Case",merk:"Vivo",img:fotoWarna.Vivo.Orange,rating:"4.9",terjual:640,stok:87,tipe:["VIVO Y02","VIVO Y03","VIVO Y16","VIVO Y17s","VIVO Y18","VIVO Y22","VIVO Y27","VIVO Y28","VIVO Y36","VIVO Y100","VIVO V25","VIVO V27","VIVO V29","VIVO V30","VIVO V40"]},
+{nama:"Case Powerbank SAMSUNG - Battery Case",merk:"Samsung",img:fotoWarna.Samsung.Orange,rating:"4.8",terjual:512,stok:64,tipe:["SAMSUNG A05","SAMSUNG A05s","SAMSUNG A15","SAMSUNG A25","SAMSUNG A35","SAMSUNG A54","SAMSUNG A55","SAMSUNG M15","SAMSUNG M34","SAMSUNG S21","SAMSUNG S22","SAMSUNG S23","SAMSUNG S23 FE","SAMSUNG S24","SAMSUNG S24 FE"]},
+{nama:"Case Powerbank XIAOMI - Battery Case",merk:"Xiaomi",img:fotoWarna.Xiaomi.Orange,rating:"4.9",terjual:728,stok:93,tipe:["REDMI 12","REDMI 13C","REDMI 14C","REDMI NOTE 12","REDMI NOTE 13","REDMI NOTE 13 PRO","REDMI NOTE 14","POCO C65","POCO M6","POCO X5","POCO X6","POCO F5","POCO F6","XIAOMI 13","XIAOMI 14"]},
+{nama:"Case Powerbank OPPO - Battery Case",merk:"Oppo",img:fotoWarna.Oppo.Orange,rating:"4.7",terjual:389,stok:58,tipe:["OPPO A18","OPPO A38","OPPO A58","OPPO A60","OPPO A78","OPPO A79","OPPO A98","OPPO A3 PRO","OPPO RENO 8","OPPO RENO 10","OPPO RENO 11","OPPO RENO 12","OPPO RENO 12 F","OPPO FIND X7","OPPO FIND X8"]},
+{nama:"Case Powerbank iPHONE - Battery Case",merk:"iPhone",img:fotoWarna.iPhone.Hitam,rating:"5.0",terjual:856,stok:71,tipe:["iPHONE X","iPHONE XR","iPHONE 11","iPHONE 11 PRO MAX","iPHONE 12","iPHONE 12 PRO MAX","iPHONE 13","iPHONE 13 PRO MAX","iPHONE 14","iPHONE 14 PRO MAX","iPHONE 15","iPHONE 15 PRO MAX","iPHONE 16","iPHONE 16 PRO MAX","iPHONE 17","iPHONE 17 AIR","iPHONE 17 PRO","iPHONE 17 PRO MAX"]}
 ];
 function hargaProduk(merk,kap){
 if(merk=="iPhone")return kap=="10.000 mAh"?349000:249000;
@@ -133,8 +140,8 @@ popup.style.display="block";
 setTimeout(()=>popup.style.display="none",6000);
 }
 setTimeout(tampilPopup,3000);setInterval(tampilPopup,10000);
-function buka(m){videoutama.pause();pilih=produk.find(p=>p.merk==m);qty=1;warna="Orange";kapasitas="5.000 mAh";tipe=pilih.tipe[0];
-dimg.src=pilih.img;djudul.textContent=pilih.nama;
+function buka(m){videoutama.pause();pilih=produk.find(p=>p.merk==m);qty=1;warna=pilih.merk=="iPhone"?"Hitam":"Orange";kapasitas="5.000 mAh";tipe=pilih.tipe[0];
+dimg.src=fotoWarna[pilih.merk][warna];djudul.textContent=pilih.nama;
 drating.innerHTML=`⭐ ${pilih.rating} &nbsp;|&nbsp; Terjual ${pilih.terjual} &nbsp;|&nbsp; Stok <b style="color:#00a651">${pilih.stok}</b>`;
 detail.style.display="block";popup.style.display="none";gambar()}
 function gambar(){dwarnanama.textContent=warna;dtipenama.textContent=tipe;dqty.textContent=qty;dkapasitasnama.textContent=kapasitas;
@@ -143,8 +150,8 @@ dharga.textContent="Rp"+harga.toLocaleString("id-ID");
 dhargalama.textContent=pilih.merk=="iPhone"?(kapasitas=="10.000 mAh"?"Rp549.000":"Rp399.000"):(kapasitas=="10.000 mAh"?"Rp399.000":"Rp249.000");
 dtotal.textContent="Rp"+(harga*qty).toLocaleString("id-ID");
 dkapasitas.innerHTML=["5.000 mAh","10.000 mAh"].map(k=>`<button class="chip ${kapasitas==k?'on':''}" onclick="kapasitas='${k}';gambar()">${k} - Rp${hargaProduk(pilih.merk,k).toLocaleString("id-ID")}</button>`).join("");
-const w=[["Orange","#ff6a00","IMG-20261226-WA0042.webp"],["Hitam","#000","IMG-20261226-WA0038.webp"],["Biru","#245bff","IMG-20261226-WA0040.webp"],["Pink","#ff8fb3","IMG-20261226-WA0041.webp"],["Putih","#fff","IMG-20261226-WA0039.webp"],["Hijau","#00a651","IMG-20261226-WA0043.webp"],["Merah","#e60000","oppo.jpg"]];
-dwarna.innerHTML=w.map(x=>`<span title="${x[0]}" class="warna ${warna==x[0]?'on':''}" style="background:${x[1]}" onclick="warna='${x[0]}';dimg.src=pilih.merk=='Oppo'?'${x[2]}':pilih.img;gambar()"></span>`).join("");
+const w=[["Orange","#ff6a00"],["Hitam","#000"],["Biru","#245bff"],["Pink","#ff8fb3"],["Putih","#fff"],["Hijau","#00a651"],["Merah","#e60000"]];
+dwarna.innerHTML=w.filter(x=>fotoWarna[pilih.merk][x[0]]).map(x=>`<span title="${x[0]}" class="warna ${warna==x[0]?'on':''}" style="background:${x[1]}" onclick="warna='${x[0]}';dimg.src=fotoWarna[pilih.merk]['${x[0]}'];gambar()"></span>`).join("");
 dtipe.innerHTML=pilih.tipe.map(t=>`<button class="chip ${tipe==t?'on':''}" onclick="tipe='${t}';gambar()">${t}</button>`).join("")}
 function ubah(x){qty=Math.max(1,qty+x);gambar()}
 function tutup(){detail.style.display="none";if(suaraNyala)videoutama.muted=false;videoutama.play()}
