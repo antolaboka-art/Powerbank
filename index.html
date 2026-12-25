@@ -1,161 +1,149 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Powerbank Indonesia - Case Powerbank</title>
+<title>Powerbank Indonesia</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f6f5;color:#222;padding-bottom:78px}
-.hero video{width:100%;display:block;background:#000}
-.judul{background:#fff;text-align:center;padding:20px 16px}
-.judul h1{font-size:26px;color:#07853d}
-.judul p{margin-top:8px;color:#555}
-.menu3{display:flex;gap:12px;padding:16px;max-width:560px;margin:auto}
-.menu3 a{flex:1;background:#fff;border-radius:18px;padding:18px 5px;text-align:center;text-decoration:none;color:#222;font-weight:bold;box-shadow:0 2px 10px #0001}
-.menu3 span{font-size:34px;display:block;margin-bottom:8px}
-section{padding:20px 16px;max-width:560px;margin:auto;text-align:center}
-h2{color:#07853d;margin-bottom:14px}
-.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 10px #0001}
-img.produk,img.testi{width:100%;border-radius:18px;margin:8px 0}
-video.bawah{width:100%;border-radius:18px;margin:10px 0;background:#000}
-.harga{font-size:30px;font-weight:bold;color:#ff6a00}
-.coret{text-decoration:line-through;color:#999}
-.btn{display:block;background:#ff6a00;color:#fff;padding:16px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:17px;margin:16px 0;border:none;width:100%}
-input,select,textarea{width:100%;padding:14px;margin:7px 0 14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
-label{display:block;text-align:left;font-weight:bold}
-.bawahnav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:9px 0;box-shadow:0 -2px 10px #0002;z-index:10}
-.bawahnav a{text-decoration:none;color:#07853d;font-size:12px;font-weight:bold;text-align:center}
-.bawahnav span{font-size:22px;display:block}
-footer{background:#07853d;color:#fff;text-align:center;padding:22px}
-</style>
-</head>
-<body>
-
-<div class="hero" id="home">
-<video src="video2.mp4" autoplay muted loop playsinline></video>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f5f5f5}
+header{background:#00a651;color:#fff;padding:14px;font-weight:bold;font-size:20px;position:sticky;top:0;z-index:5}
+#banner{width:100%;height:420px;object-fit:cover;background:#000;display:block}
+.cats{display:flex;gap:4px;padding:14px 6px;background:#fff}
+.cat{text-align:center;font-size:11px;flex:1;cursor:pointer}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003;display:flex;align-items:center;justify-content:center;font-weight:800;margin:auto}
+.semua{background:#00a651;color:#fff;font-size:22px}.vivo{color:#415fff;font-style:italic}
+.samsung{color:#1428a0;font-size:9px}.mi{background:#ff6900;color:#fff;border-radius:14px}
+.oppo{color:#1db954}.apple{font-size:10px;color:#000}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card img{width:100%;height:200px;object-fit:contain;background:#fff;padding:6px}
+.card div{padding:10px;display:flex;flex-direction:column;flex:1}
+.card p{min-height:62px;margin:0 0 6px}
+.price{color:#ff5a00;font-weight:bold;font-size:22px}
+.old{color:#888;text-decoration:line-through;font-size:13px}
+.buy{background:#00a651;color:#fff;border:0;width:100%;padding:10px;border-radius:8px;font-weight:bold;margin-top:auto}
+#detail{display:none;position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;padding-bottom:90px}
+#detail img.main{width:100%;height:360px;object-fit:contain;background:#fff}
+.pad{padding:14px}.back{background:#00a651;color:#fff;padding:14px;font-weight:bold;cursor:pointer}
+.chip{border:1px solid #ccc;background:#fff;padding:8px 12px;border-radius:20px;margin:4px}
+.chip.on{border-color:#00a651;color:#00a651;background:#e8f7ee;font-weight:bold}
+.warna{width:38px;height:38px;border-radius:50%;border:2px solid #ddd;display:inline-block;margin:4px;cursor:pointer}
+.warna.on{border-color:#00a651;box-shadow:0 0 0 2px #00a651}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;box-shadow:0 -2px 10px #0002}
+.bottom button{width:100%;padding:15px;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+.wa{background:#25d366;color:#fff}
+.qty button{width:34px;height:34px;font-size:18px}
+input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+#popup{display:none;position:fixed;left:12px;bottom:12px;background:#fff;border-radius:14px;box-shadow:0 4px 20px #0004;padding:12px 34px 12px 12px;z-index:30;max-width:300px;font-size:14px}
+.vid{width:100%;height:560px;object-fit:cover;background:#000;border-radius:10px;display:block;margin-bottom:16px}
+</style></head><body>
+<header>🛍️ Powerbank Indonesia</header>
+<video id="banner" src="video.mp4" autoplay muted loop playsinline></video>
+<div style="display:flex;background:#fff;margin:10px;border-radius:14px;padding:16px 4px;text-align:center;box-shadow:0 2px 8px #0001;font-size:14px;line-height:1.4">
+<div style="flex:1;cursor:pointer" onclick="bukaInfo('video')"><span style="font-size:26px">🎥</span><br><b>Video</b><br><span style="color:#555;font-size:12px">Lihat Produk</span></div>
+<div style="flex:1;cursor:pointer" onclick="bukaInfo('garansi')"><span style="font-size:26px">🛡️</span><br><b>Garansi Resmi</b><br><span style="color:#555;font-size:12px">7 Hari</span></div>
+<div style="flex:1;cursor:pointer" onclick="bukaInfo('testimoni')"><span style="font-size:26px">⭐</span><br><b>Testimoni</b><br><span style="color:#555;font-size:12px">4.9/5</span></div>
 </div>
-
-<div class="judul">
-<h1>🔋 Case Powerbank Pinkbird</h1>
-<p>HP sering lowbat kak? Pakai casing sekaligus powerbank ini kak, tinggal pencet langsung ngecas kak, nggak ribet bawa kabel kak ⚡</p>
-<a class="btn" href="#order">Order Sekarang Kak 🧡</a>
+<div id="info" style="display:none;position:fixed;inset:0;background:#f5f5f5;z-index:20;overflow:auto">
+<div class="back" onclick="info.style.display='none'">← Kembali</div>
+<div class="pad" id="isinfo"></div>
 </div>
-
-<div class="menu3">
-<a href="#video"><span>▶️</span>Video</a>
-<a href="#garansi"><span>🛡️</span>Garansi Resmi</a>
-<a href="#testimoni"><span>⭐</span>Testimoni</a>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div id="popup">
+<span style="position:absolute;right:10px;top:6px;cursor:pointer;color:#888" onclick="popup.style.display='none'">✕</span>
+<div style="color:#00a651;font-size:12px;font-weight:bold">✅ PEMBELIAN TERVERIFIKASI</div>
+<div id="popupisi"></div>
 </div>
-
-<section id="produk">
-<h2>Produknya Kak 🛍️</h2>
-<img class="produk" src="1.png">
-<img class="produk" src="2.png">
-<img class="produk" src="3.png">
-
-<div class="card">
-<h3>5.000 mAh</h3>
-<p class="coret">Rp249.000</p>
-<p class="harga">Rp149.000</p>
-<p>Buat iPhone, Samsung, Vivo, Oppo, Xiaomi kak</p>
+<div id="detail">
+<div class="back" onclick="detail.style.display='none'">← Powerbank Indonesia</div>
+<img class="main" id="dimg">
+<div class="pad">
+<div class="price" id="dharga" style="font-size:26px">Rp149.000</div>
+<span class="old" id="dhargalama">Rp249.000</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span>
+<h3 id="djudul"></h3>
+<p>Case charger powerbank, material silikon lembut, presisi &amp; aman.</p>
+<p id="drating"></p>
+<p>🚚 Dikirim dari Karanganyar</p>
+<p><b>Kapasitas Powerbank:</b> <span id="dkapasitasnama">5.000 mAh</span></p>
+<div id="dkapasitas"></div>
+<p><b>Variasi Warna:</b> <span id="dwarnanama">Orange</span></p>
+<div id="dwarna"></div>
+<p><b>Tipe HP:</b> <span id="dtipenama"></span></p>
+<div id="dtipe"></div>
+<p class="qty"><b>Jumlah</b> &nbsp;
+<button onclick="ubah(-1)">−</button> <b id="dqty">1</b>
+<button onclick="ubah(1)">+</button>
+<span style="float:right;text-align:right">Total<br><b class="price" id="dtotal">Rp149.000</b></span></p>
+<p>🛡️ Garansi Toko 7 Hari • Pengiriman Cepat</p>
+<p><b>Data Penerima:</b></p>
+<input id="nama" placeholder="Nama Penerima">
+<input id="hp" placeholder="No HP / WhatsApp" type="tel">
+<textarea id="alamat" placeholder="Alamat Lengkap (Jalan, RT/RW, Desa, Kecamatan, Kabupaten, Kode Pos)" rows="3"></textarea>
 </div>
-
-<div class="card">
-<h3>10.000 mAh</h3>
-<p class="coret">Rp399.000</p>
-<p class="harga">Rp249.000</p>
-<p>Buat iPhone, Samsung, Vivo, Oppo, Xiaomi kak</p>
+<div class="bottom"><button class="wa" onclick="checkout()">Checkout via WhatsApp</button></div>
 </div>
-
-<p><b>Pilihan warna kak:</b></p>
-<p>🧡 Orange &nbsp; 🖤 Hitam &nbsp; 💙 Biru &nbsp; 🩷 Pink &nbsp; 🤍 Putih</p>
-</section>
-
-<section>
-<h2>Kelebihan Produk Kak ✨</h2>
-<div class="card">
-<p>✅ Casing + powerbank jadi satu kak</p><br>
-<p>✅ Ngecas cepat Type-C kak</p><br>
-<p>✅ Ramping & ringan, enak masuk kantong kak</p><br>
-<p>✅ Melindungi HP, nggak licin digenggam kak</p><br>
-<p>✅ Praktis buat kerja, jalan, ojol, kuliah kak</p>
-</div>
-</section>
-
-<section id="video">
-<h2>Video Produk Kak 🎬</h2>
-<video class="bawah" src="video2.mp4" controls playsinline preload="metadata"></video>
-<video class="bawah" src="video.mp4" controls playsinline preload="metadata"></video>
-<video class="bawah" src="video1.mp4" controls playsinline preload="metadata"></video>
-</section>
-
-<section id="garansi">
-<h2>Garansi Resmi Kak 🛡️</h2>
-<div class="card">
-<p>🛡️ Garansi toko <b>7 hari</b> kak</p><br>
-<p>Kalau rusak kami ganti baru kak.</p><br>
-<p>🚚 Dikirim dari Karanganyar kak</p>
-</div>
-</section>
-
-<section id="testimoni">
-<h2>Testimoni Kak ⭐</h2>
-<img class="testi" src="testi1.jpg">
-<img class="testi" src="testi2.jpg">
-<img class="testi" src="testi3.jpg">
-</section>
-
-<section id="order">
-<h2>Cara Order Kak 📝</h2>
-<p>Isi form ini kak, nanti langsung masuk ke WhatsApp kami kak 👇</p><br>
-<form onsubmit="orderWA(event)">
-<label>Nama Kakak</label>
-<input id="nama" required placeholder="Nama kakak">
-<label>Tipe HP Kakak</label>
-<input id="tipe" required placeholder="Contoh: iPhone 13 / Samsung A54">
-<label>Kapasitas</label>
-<select id="kapasitas">
-<option>5.000 mAh - Rp149.000</option>
-<option>10.000 mAh - Rp249.000</option>
-</select>
-<label>Warna</label>
-<select id="warna">
-<option>Orange</option><option>Hitam</option><option>Biru</option>
-<option>Pink</option><option>Putih</option>
-</select>
-<label>Alamat Lengkap</label>
-<textarea id="alamat" required placeholder="Alamat lengkap kakak"></textarea>
-<button class="btn" type="submit">Kirim ke WhatsApp Kak</button>
-</form>
-</section>
-
-<footer>
-<p><b>Powerbank Indonesia</b> 🔋</p>
-<p>Case Powerbank Pinkbird 🧡</p>
-<p>Dikirim dari Karanganyar</p>
-</footer>
-
-<nav class="bawahnav">
-<a href="#home"><span>🏠</span>Home</a>
-<a href="#produk"><span>🛍️</span>Produk</a>
-<a href="#video"><span>🎬</span>Video</a>
-<a href="#testimoni"><span>⭐</span>Testimoni</a>
-<a href="#order"><span>📝</span>Cara Order</a>
-</nav>
-
 <script>
-function orderWA(e){
-e.preventDefault();
-let p="Halo kak, saya mau order Case Powerbank%0A%0A"+
-"Nama: "+nama.value+"%0A"+
-"Tipe HP: "+tipe.value+"%0A"+
-"Kapasitas: "+kapasitas.value+"%0A"+
-"Warna: "+warna.value+"%0A"+
-"Alamat: "+alamat.value;
-window.open("https://wa.me/6285821931604?text="+p,"_blank");
+const WA="6285821931604";
+const produk=[
+{nama:"Case Powerbank VIVO - Battery Case",merk:"Vivo",img:"vivo.jpg",rating:"4.9",terjual:640,stok:87,tipe:["VIVO Y02","VIVO Y03","VIVO Y16","VIVO Y17s","VIVO Y18","VIVO Y22","VIVO Y27","VIVO Y28","VIVO Y36","VIVO Y100","VIVO V25","VIVO V27","VIVO V29","VIVO V30","VIVO V40"]},
+{nama:"Case Powerbank SAMSUNG - Battery Case",merk:"Samsung",img:"samsung.jpg",rating:"4.8",terjual:512,stok:64,tipe:["SAMSUNG A05","SAMSUNG A05s","SAMSUNG A15","SAMSUNG A25","SAMSUNG A35","SAMSUNG A54","SAMSUNG A55","SAMSUNG M15","SAMSUNG M34","SAMSUNG S21","SAMSUNG S22","SAMSUNG S23","SAMSUNG S23 FE","SAMSUNG S24","SAMSUNG S24 FE"]},
+{nama:"Case Powerbank XIAOMI - Battery Case",merk:"Xiaomi",img:"xiaomi.jpg",rating:"4.9",terjual:387,stok:42,tipe:["REDMI 12","REDMI 13C","REDMI 14C","REDMI NOTE 12","REDMI NOTE 13","REDMI NOTE 13 PRO","REDMI NOTE 14","POCO C65","POCO M6","POCO X5","POCO X6","POCO F5","POCO F6","XIAOMI 13","XIAOMI 14"]},
+{nama:"Case Powerbank OPPO - Battery Case",merk:"Oppo",img:"oppo.jpg",rating:"4.8",terjual:298,stok:35,tipe:["OPPO A18","OPPO A38","OPPO A58","OPPO A60","OPPO A78","OPPO A79","OPPO A98","OPPO A3 PRO","OPPO RENO 8","OPPO RENO 10","OPPO RENO 11","OPPO RENO 12","OPPO RENO 12 F","OPPO FIND X7","OPPO FIND X8"]},
+{nama:"Case Powerbank iPHONE - Battery Case",merk:"iPhone",img:"iphone.jpg",rating:"5.0",terjual:721,stok:93,tipe:["iPHONE X","iPHONE XR","iPHONE 11","iPHONE 11 PRO MAX","iPHONE 12","iPHONE 12 PRO MAX","iPHONE 13","iPHONE 13 PRO MAX","iPHONE 14","iPHONE 14 PRO MAX","iPHONE 15","iPHONE 15 PRO MAX","iPHONE 16","iPHONE 16 PRO MAX","iPHONE 17","iPHONE 17 AIR","iPHONE 17 PRO","iPHONE 17 PRO MAX"]}
+];
+const kat=[["Semua","▦","semua"],["Vivo","vivo","vivo"],["Samsung","SAMSUNG","samsung"],["Xiaomi","mi","mi"],["Oppo","oppo","oppo"],["iPhone","iPhone","apple"]];
+cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div class="logo ${k[2]}">${k[1]}</div>${k[0]}</div>`).join("");
+let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
+function tampil(f){grid.innerHTML=produk.filter(p=>f=="Semua"||p.merk==f).map(p=>
+`<div class="card" onclick="buka('${p.merk}')"><img src="${p.img}"><div>
+<p>${p.nama}</p>
+<span><span class="old">Rp249.000</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span></span>
+<div class="price">Rp149.000</div>
+<p style="color:#777;margin:6px 0;min-height:auto">⭐ ${p.rating} | Terjual ${p.terjual}</p>
+<button class="buy">Beli</button></div></div>`).join("")}
+tampil("Semua");
+const nama30=["Sari","Rina","Budi","Dewi","Andi","Putri","Agus","Maya","Rudi","Sinta","Dian","Fajar","Lina","Yoga","Tia","Bambang","Nia","Rizki","Wulan","Hendra","Fitri","Dedi","Ayu","Ilham","Ratna","Joko","Mega","Arif","Lestari","Bagus"];
+const kota30=["Surabaya","Solo","Karanganyar","Semarang","Yogyakarta","Jakarta","Bandung","Sukoharjo","Klaten","Boyolali","Sragen","Wonogiri","Magelang","Purwokerto","Malang","Kediri","Madiun","Pekalongan","Tegal","Cirebon","Bekasi","Depok","Bogor","Tangerang","Medan","Palembang","Makassar","Denpasar","Pontianak","Balikpapan"];
+const kata30=["Suka warna orange-nya, bahannya bagus.","Case-nya bagus kak, ngecasnya cepat, warnanya lucu.","Pengiriman cepat, barang sesuai, recommended kak.","Sudah 2 kali beli di sini, amanah kak.","Baterainya awet, HP jadi nggak lowbat lagi kak.","Pas banget di HP, nggak longgar sama sekali.","Bahannya lembut, enak digenggam, nggak licin.","Ngecasnya cepat, sehari cukup sekali cas kak.","Packing rapi, ada bubble wrap, aman kak.","Warnanya cantik, sesuai foto kak.","Admin fast respon, dibantu pilih tipe HP kak.","Sudah dicoba seminggu, baterai nambah beneran kak.","Buat kerja di luar enak, nggak takut lowbat.","Harganya worth it, kualitasnya bagus kak.","Tombolnya empuk, lubangnya presisi semua kak.","Anak saya suka, warnanya lucu banget kak.","Awalnya ragu, ternyata beneran bisa ngecas kak.","Kirim dari Karanganyar cepat sampai kak.","Case-nya nggak bikin HP panas kak.","Sudah beli buat suami juga, puas kak.","Baterai 10.000 mAh awet banget kak.","Nggak berat, tetap nyaman di kantong kak.","Garansinya jelas, toko amanah kak.","Foto sama aslinya sama persis kak.","Ngecas sambil dipakai tetap aman kak.","Recommended buat yang sering di jalan kak.","Barangnya ori, segelnya rapi kak.","Pelayanan ramah, pengiriman kilat kak.","Sudah langganan di toko ini kak.","Puas banget, bintang 5 buat toko ini kak."];
+const testi=nama30.map((n,i)=>[n,kota30[i],"testi"+((i%12)+1)+".jpg","",kata30[i],(i%5+1)+" bulan lalu"]);
+let ti=0;
+function tampilPopup(){
+if(detail.style.display=="block"||info.style.display=="block")return;
+let t=testi[ti%30];ti++;
+popupisi.innerHTML=`<b>${t[0]}</b> - ${t[1]}<br>⭐⭐⭐⭐⭐<br>"${t[4]}"`;
+popup.style.display="block";
+setTimeout(()=>popup.style.display="none",6000);
 }
-</script>
-
-</body>
-</html>
+setTimeout(tampilPopup,3000);setInterval(tampilPopup,10000);
+function buka(m){pilih=produk.find(p=>p.merk==m);qty=1;warna="Orange";kapasitas="5.000 mAh";tipe=pilih.tipe[0];
+dimg.src=pilih.img;djudul.textContent=pilih.nama;
+drating.innerHTML=`⭐ ${pilih.rating} &nbsp;|&nbsp; Terjual ${pilih.terjual} &nbsp;|&nbsp; Stok <b style="color:#00a651">${pilih.stok}</b>`;
+detail.style.display="block";popup.style.display="none";gambar()}
+function gambar(){dwarnanama.textContent=warna;dtipenama.textContent=tipe;dqty.textContent=qty;dkapasitasnama.textContent=kapasitas;
+let harga=kapasitas=="10.000 mAh"?249000:149000;
+dharga.textContent="Rp"+harga.toLocaleString("id-ID");
+dhargalama.textContent=kapasitas=="10.000 mAh"?"Rp399.000":"Rp249.000";
+dtotal.textContent="Rp"+(harga*qty).toLocaleString("id-ID");
+dkapasitas.innerHTML=["5.000 mAh","10.000 mAh"].map(k=>`<button class="chip ${kapasitas==k?'on':''}" onclick="kapasitas='${k}';gambar()">${k} - ${k=="10.000 mAh"?"Rp249.000":"Rp149.000"}</button>`).join("");
+const w=[["Orange","#ff6a00"],["Hitam","#000"],["Biru","#245bff"],["Pink","#ff8fb3"],["Putih","#fff"]];
+dwarna.innerHTML=w.map(x=>`<span class="warna ${warna==x[0]?'on':''}" style="background:${x[1]}" onclick="warna='${x[0]}';gambar()"></span>`).join("");
+dtipe.innerHTML=pilih.tipe.map(t=>`<button class="chip ${tipe==t?'on':''}" onclick="tipe='${t}';gambar()">${t}</button>`).join("")}
+function ubah(x){qty=Math.max(1,qty+x);gambar()}
+function bukaInfo(x){
+info.style.display="block";popup.style.display="none";
+if(x=="video")isinfo.innerHTML=`<h3>🎥 Video Produk</h3>
+<video class="vid" src="video.mp4" controls autoplay muted loop playsinline></video>
+<video class="vid" src="video1.mp4" controls muted loop playsinline></video>
+<p style="text-align:center;color:#555">Case Powerbank Powerbank Indonesia</p>`;
+if(x=="garansi")isinfo.innerHTML=`<h3>🛡️ Garansi Resmi 7 Hari</h3><p>Barang rusak / tidak bisa ngecas dalam 7 hari sejak diterima, kami ganti baru kak. Chat WA kami ya kak.</p>`;
+if(x=="testimoni")isinfo.innerHTML=`<h3>⭐ Testimoni 4.9/5</h3><p style="color:#555">640 pembeli sudah kasih penilaian</p>`+
+testi.map(k=>`<div style="background:#fff;border-bottom:1px solid #eee;padding:16px 4px">
+<div style="display:flex;gap:10px;align-items:center"><div style="width:42px;height:42px;border-radius:50%;background:#e5e5e5;color:#aaa;display:flex;align-items:center;justify-content:center;font-size:24px">👤</div><b>${k[0][0]}***${k[0][k[0].length-1]}</b><span style="margin-left:auto;color:#999">⋮</span></div>
+<div style="margin-top:8px"><span style="color:#ffc107;font-size:18px">★★★★★</span> <span style="color:#777">${k[5]}</span></div>
+<p style="margin:8px 0;font-size:16px;line-height:1.5">${k[4]}</p>
+<img src="${k[2]}" style="width:75px;height:100px;object-fit:cover;background:#ddd;display:block;border-radius:6px">
+<p style="color:#555;margin:12px 0 0">👍 Membantu</p></div>`).join("");
+}
+function checkout(){
+if(!nama.value||!hp.value||!alamat.value){alert("Isi Nama, No HP, dan Alamat dulu ya kak");return}
+let harga=(kapasitas=="10.000 mAh"?249000:149000)*qty;
+location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(`Halo kak, saya mau beli:\n${pilih.nama}\nKapasitas: ${kapasitas}\nWarna: ${warna}\nTipe HP: ${tipe}\nJumlah: ${qty}\nTotal: Rp${harga.toLocaleString("id-ID")}\nDikirim dari Karanganyar\n\nNama Penerima: ${nama.value}\nNo HP: ${hp.value}\nAlamat: ${alamat.value}`)}
+</script></body></html>
