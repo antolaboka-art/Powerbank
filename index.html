@@ -59,7 +59,7 @@ input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border
 <div class="price" id="dharga" style="font-size:26px;color:#ff5a00">Rp149.000</div>
 <span class="old" id="dhargalama">Rp249.000</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span>
 <h3 id="djudul"></h3>
-<p>Case charger powerbank, material silikon lembut, presisi &amp; aman.</p>
+<p id="ddeskripsi">Case charger powerbank, material silikon lembut, presisi &amp; aman.</p>
 <p id="drating">⭐ 4.9 &nbsp;|&nbsp; Terjual 640 &nbsp;|&nbsp; Stok <b style="color:#00a651">87</b></p>
 <p>🚚 Dikirim dari Karanganyar</p>
 <p><b>Kapasitas Powerbank:</b> <span id="dkapasitasnama">5.000 mAh</span></p>
@@ -121,11 +121,13 @@ let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
 function tampil(f){grid.innerHTML=produk.filter(p=>f=="Semua"||p.merk==f).map(p=>{
 let h=hargaProduk(p.merk,"5.000 mAh");
 let lama=p.merk=="iPhone"?"Rp399.000":"Rp249.000";
+let rating=p.manual?"":`<p style="color:#777;margin:6px 0;min-height:auto">⭐ ${p.rating} | Terjual ${p.terjual}</p>`;
+let judul=p.manual?p.nama+`<br><b style="color:#000;font-size:17px">Tersedia Semua Tipe</b>`:p.nama;
 return `<div class="card" onclick="buka('${p.merk}')"><img src="${p.img}"><div>
-<p>${p.nama}</p>
+<p>${judul}</p>
 <span><span class="old">${lama}</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span></span>
 <div class="price" style="color:#ff5a00;font-size:22px;padding:0">Rp${h.toLocaleString("id-ID")}</div>
-<p style="color:#777;margin:6px 0;min-height:auto">⭐ ${p.rating} | Terjual ${p.terjual}</p>
+${rating}
 <button class="buy">Beli</button></div></div>`}).join("")}
 tampil("Semua");
 const nama30=["Sari","Rina","Budi","Dewi","Andi","Putri","Agus","Maya","Rudi","Sinta","Dian","Fajar","Lina","Yoga","Tia","Bambang","Nia","Rizki","Wulan","Hendra","Fitri","Dedi","Ayu","Ilham","Ratna","Joko","Mega","Arif","Lestari","Bagus"];
@@ -144,6 +146,8 @@ setTimeout(()=>popup.style.display="none",6000);
 setTimeout(tampilPopup,3000);setInterval(tampilPopup,10000);
 function buka(m){videoutama.pause();pilih=produk.find(p=>p.merk==m);qty=1;warna=pilih.warnaAwal;kapasitas="5.000 mAh";tipe=pilih.manual?"":pilih.tipe[0];
 dimg.src=fotoWarna[pilih.merk][warna];djudul.textContent=pilih.nama;
+ddeskripsi.textContent=pilih.manual?"Tipe HP kamu belum ada di produk lain? Tenang kak, order di sini aja kak. Tulis merk dan tipe HP kamu, nanti kami siapkan sesuai tipe HP kamu kak. Pilih warna dan kapasitasnya ya kak.":"Case charger powerbank, material silikon lembut, presisi & aman.";
+drating.style.display=pilih.manual?"none":"block";
 drating.innerHTML=`⭐ ${pilih.rating} &nbsp;|&nbsp; Terjual ${pilih.terjual} &nbsp;|&nbsp; Stok <b style="color:#00a651">${pilih.stok}</b>`;
 detail.style.display="block";popup.style.display="none";gambar()}
 function gambar(){
