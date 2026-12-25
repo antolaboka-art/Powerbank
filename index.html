@@ -134,7 +134,7 @@ setTimeout(()=>popup.style.display="none",6000);
 }
 setTimeout(tampilPopup,3000);setInterval(tampilPopup,10000);
 function buka(m){videoutama.pause();pilih=produk.find(p=>p.merk==m);qty=1;warna="Orange";kapasitas="5.000 mAh";tipe=pilih.tipe[0];
-dimg.src="IMG-20261226-WA0042.webp";djudul.textContent=pilih.nama;
+dimg.src=pilih.img;djudul.textContent=pilih.nama;
 drating.innerHTML=`⭐ ${pilih.rating} &nbsp;|&nbsp; Terjual ${pilih.terjual} &nbsp;|&nbsp; Stok <b style="color:#00a651">${pilih.stok}</b>`;
 detail.style.display="block";popup.style.display="none";gambar()}
 function gambar(){dwarnanama.textContent=warna;dtipenama.textContent=tipe;dqty.textContent=qty;dkapasitasnama.textContent=kapasitas;
