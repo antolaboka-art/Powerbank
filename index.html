@@ -94,6 +94,18 @@ info.style.display="none";
 if(suaraNyala)videoutama.muted=false;
 videoutama.play();
 }
+function besarVideo(v){
+isinfo.querySelectorAll("video").forEach(x=>{
+if(x!==v){x.pause();x.style.gridColumn="";x.style.height="260px";x.removeAttribute("controls");x.onclick=function(){besarVideo(x)}}
+});
+v.style.gridColumn="1 / -1";
+v.style.height="560px";
+v.controls=true;
+v.muted=false;
+v.onclick=null;
+v.play();
+v.scrollIntoView({behavior:"smooth",block:"start"});
+}
 const WA="6285821931604";
 const fotoWarna={
 Xiaomi:{Orange:"IMG-20261226-WA0068.webp",Hitam:"xiaomi.jpg",Biru:"IMG-20261226-WA0069.webp",Pink:"IMG-20261226-WA0070.webp",Putih:"IMG-20261226-WA0071.webp",Hijau:"IMG-20261226-WA0072.webp",Merah:"IMG-20261226-WA0073.webp"},
@@ -172,10 +184,13 @@ videoutama.pause();
 info.style.display="block";popup.style.display="none";
 if(x=="video"){
 isinfo.innerHTML=`<h3>🎥 Video Produk</h3>
-<video src="video2.mp4" controls playsinline preload="metadata" style="width:100%;height:560px;object-fit:cover;background:#000;border-radius:10px"></video>
-<video src="video.mp4" controls playsinline preload="metadata" style="width:100%;height:560px;object-fit:cover;background:#000;border-radius:10px;margin-top:12px"></video>
-<video src="video1.mp4" controls playsinline preload="metadata" style="width:100%;height:560px;object-fit:cover;background:#000;border-radius:10px;margin-top:12px"></video>
-<video src="VID_20261226_053509.mp4" controls playsinline preload="metadata" style="width:100%;height:560px;object-fit:cover;background:#000;border-radius:10px;margin-top:12px"></video>
+<p style="color:#555;margin-top:-8px">Pencet videonya buat lihat besar ya kak</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<video src="video2.mp4" playsinline preload="metadata" onclick="besarVideo(this)" style="width:100%;height:260px;object-fit:cover;background:#000;border-radius:10px;cursor:pointer"></video>
+<video src="video.mp4" playsinline preload="metadata" onclick="besarVideo(this)" style="width:100%;height:260px;object-fit:cover;background:#000;border-radius:10px;cursor:pointer"></video>
+<video src="video1.mp4" playsinline preload="metadata" onclick="besarVideo(this)" style="width:100%;height:260px;object-fit:cover;background:#000;border-radius:10px;cursor:pointer"></video>
+<video src="VID_20261226_053509.mp4" playsinline preload="metadata" onclick="besarVideo(this)" style="width:100%;height:260px;object-fit:cover;background:#000;border-radius:10px;cursor:pointer"></video>
+</div>
 <p style="text-align:center;color:#555">Case Powerbank Powerbank Indonesia</p>`;
 }
 if(x=="garansi")isinfo.innerHTML=`<h3>🛡️ Garansi Resmi 7 Hari</h3><p>Barang rusak / tidak bisa ngecas dalam 7 hari sejak diterima, kami ganti baru kak. Chat WA kami ya kak.</p>`;
