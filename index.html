@@ -134,7 +134,7 @@ setTimeout(()=>popup.style.display="none",6000);
 }
 setTimeout(tampilPopup,3000);setInterval(tampilPopup,10000);
 function buka(m){videoutama.pause();pilih=produk.find(p=>p.merk==m);qty=1;warna="Orange";kapasitas="5.000 mAh";tipe=pilih.tipe[0];
-dimg.src=pilih.img;djudul.textContent=pilih.nama;
+dimg.src="IMG-20261226-WA0042.webp";djudul.textContent=pilih.nama;
 drating.innerHTML=`⭐ ${pilih.rating} &nbsp;|&nbsp; Terjual ${pilih.terjual} &nbsp;|&nbsp; Stok <b style="color:#00a651">${pilih.stok}</b>`;
 detail.style.display="block";popup.style.display="none";gambar()}
 function gambar(){dwarnanama.textContent=warna;dtipenama.textContent=tipe;dqty.textContent=qty;dkapasitasnama.textContent=kapasitas;
@@ -143,8 +143,8 @@ dharga.textContent="Rp"+harga.toLocaleString("id-ID");
 dhargalama.textContent=pilih.merk=="iPhone"?(kapasitas=="10.000 mAh"?"Rp549.000":"Rp399.000"):(kapasitas=="10.000 mAh"?"Rp399.000":"Rp249.000");
 dtotal.textContent="Rp"+(harga*qty).toLocaleString("id-ID");
 dkapasitas.innerHTML=["5.000 mAh","10.000 mAh"].map(k=>`<button class="chip ${kapasitas==k?'on':''}" onclick="kapasitas='${k}';gambar()">${k} - Rp${hargaProduk(pilih.merk,k).toLocaleString("id-ID")}</button>`).join("");
-const w=[["Orange","#ff6a00"],["Hitam","#000"],["Biru","#245bff"],["Pink","#ff8fb3"],["Putih","#fff"],["Hijau","#00a651"],["Merah","#e60000"]];
-dwarna.innerHTML=w.map(x=>`<span title="${x[0]}" class="warna ${warna==x[0]?'on':''}" style="background:${x[1]}" onclick="warna='${x[0]}';gambar()"></span>`).join("");
+const w=[["Orange","#ff6a00","IMG-20261226-WA0042.webp"],["Hitam","#000","IMG-20261226-WA0038.webp"],["Biru","#245bff","IMG-20261226-WA0040.webp"],["Pink","#ff8fb3","IMG-20261226-WA0041.webp"],["Putih","#fff","IMG-20261226-WA0039.webp"],["Hijau","#00a651","IMG-20261226-WA0043.webp"],["Merah","#e60000","oppo.jpg"]];
+dwarna.innerHTML=w.map(x=>`<span title="${x[0]}" class="warna ${warna==x[0]?'on':''}" style="background:${x[1]}" onclick="warna='${x[0]}';dimg.src='${x[2]}';gambar()"></span>`).join("");
 dtipe.innerHTML=pilih.tipe.map(t=>`<button class="chip ${tipe==t?'on':''}" onclick="tipe='${t}';gambar()">${t}</button>`).join("")}
 function ubah(x){qty=Math.max(1,qty+x);gambar()}
 function tutup(){detail.style.display="none";if(suaraNyala)videoutama.muted=false;videoutama.play()}
@@ -183,7 +183,4 @@ function checkout(){
 if(!nama.value||!hp.value||!alamat.value){alert("Isi Nama, No HP, dan Alamat dulu ya kak");return}
 let harga=hargaProduk(pilih.merk,kapasitas)*qty;
 location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(`Halo kak, saya mau beli:\n${pilih.nama}\nKapasitas: ${kapasitas}\nWarna: ${warna}\nTipe HP: ${tipe}\nJumlah: ${qty}\nTotal: Rp${harga.toLocaleString("id-ID")}\nDikirim dari Karanganyar\n\nNama Penerima: ${nama.value}\nNo HP: ${hp.value}\nAlamat: ${alamat.value}`)}
-</script></body><script>
-const fotoWarna={Orange:'IMG-20261226-WA0042.webp',Hitam:'IMG-20261226-WA0038.webp',Biru:'IMG-20261226-WA0040.webp',Pink:'IMG-20261226-WA0041.webp',Putih:'IMG-20261226-WA0039.webp',Hijau:'IMG-20261226-WA0043.webp',Merah:'oppo.jpg'};
-document.addEventListener('click',function(e){let t=e.target.textContent.trim();for(let w in fotoWarna){if(t.startsWith(w)){document.getElementById('dimg').src=fotoWarna[w];}}});
-</script></html>
+</script></body></html>
