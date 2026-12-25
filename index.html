@@ -121,7 +121,7 @@ let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
 function tampil(f){grid.innerHTML=produk.filter(p=>f=="Semua"||p.merk==f).map(p=>{
 let h=hargaProduk(p.merk,"5.000 mAh");
 let lama=p.merk=="iPhone"?"Rp399.000":"Rp249.000";
-let rating=p.manual?`<p style="color:#000;margin:6px 0;min-height:auto;font-size:13px;line-height:1.6"><b>Tipe HP Kamu Pasti Ada</b><br>✅ Semua merk bisa order<br>✅ Tulis tipe HP kamu aja<br>✅ Garansi 7 hari, rusak ganti baru<br>✅ Kirim hari ini dari Karanganyar</p>`:`<p style="color:#777;margin:6px 0;min-height:auto">⭐ ${p.rating} | Terjual ${p.terjual}</p>`;
+let rating=p.manual?"":`<p style="color:#777;margin:6px 0;min-height:auto">⭐ ${p.rating} | Terjual ${p.terjual}</p>`;
 let judul=p.manual?`Case Powerbank<br><b style="color:#000;font-size:17px">Tersedia Semua Tipe</b>`:p.nama;
 return `<div class="card" onclick="buka('${p.merk}')"><img src="${p.img}"><div>
 <p>${judul}</p>
