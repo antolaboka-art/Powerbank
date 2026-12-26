@@ -84,10 +84,15 @@ input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border
 let suaraNyala=false;
 function nyalakanSuara(){
 if(info.style.display=="block"||detail.style.display=="block")return;
-suaraNyala=true;videoutama.muted=false;videoutama.volume=1;videoutama.play();
+if(!suaraNyala){suaraNyala=true;videoutama.muted=false;videoutama.volume=1;}
+if(videoutama.paused)videoutama.play();
 }
 document.addEventListener("pointerdown",nyalakanSuara);
-document.addEventListener("touchstart",nyalakanSuara);
+videoutama.addEventListener("click",function(e){e.preventDefault();nyalakanSuara();});
+videoutama.addEventListener("pause",function(){
+if(info.style.display!="block"&&detail.style.display!="block"){
+setTimeout(function(){if(info.style.display!="block"&&detail.style.display!="block")videoutama.play();},50);
+}});
 function tutupInfo(){
 isinfo.querySelectorAll("video").forEach(v=>v.pause());
 info.style.display="none";
@@ -98,12 +103,7 @@ function besarVideo(v){
 isinfo.querySelectorAll("video").forEach(x=>{
 if(x!==v){x.pause();x.style.gridColumn="";x.style.height="260px";x.removeAttribute("controls");x.onclick=function(){besarVideo(x)}}
 });
-v.style.gridColumn="1 / -1";
-v.style.height="560px";
-v.controls=true;
-v.muted=false;
-v.onclick=null;
-v.play();
+v.style.gridColumn="1 / -1";v.style.height="560px";v.controls=true;v.muted=false;v.onclick=null;v.play();
 v.scrollIntoView({behavior:"smooth",block:"start"});
 }
 const WA="6285821931604";
@@ -155,7 +155,7 @@ popupisi.innerHTML=`<b>${t[0]}</b> - ${t[1]}<br>⭐⭐⭐⭐⭐<br>"${t[4]}"`;
 popup.style.display="block";
 setTimeout(()=>popup.style.display="none",6000);
 }
-setTimeout(tampilPopup,3000);setInterval(tampilPopup,10000);
+setTimeout(tampilPopup,8000);setInterval(tampilPopup,14000);
 function buka(m){videoutama.pause();pilih=produk.find(p=>p.merk==m);qty=1;warna=pilih.warnaAwal;kapasitas="5.000 mAh";tipe=pilih.manual?"":pilih.tipe[0];
 dimg.src=fotoWarna[pilih.merk][warna];djudul.textContent=pilih.nama;
 ddeskripsi.textContent=pilih.manual?"Tipe HP kamu belum ada di produk lain? Tenang kak, order di sini aja kak. Tulis merk dan tipe HP kamu, nanti kami siapkan sesuai tipe HP kamu kak. Pilih warna dan kapasitasnya ya kak. Jangan khawatir kak, semua tipe kami siapkan kak. Kalau ragu, tulis aja tipe HP-nya, nanti kami cek dan siapkan yang paling pas buat HP kamu kak.":"Case charger powerbank, material silikon lembut, presisi & aman.";
