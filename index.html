@@ -20,7 +20,12 @@ video{width:100%;height:450px;object-fit:cover;background:#000;display:block}
 .old{color:#888;text-decoration:line-through;font-size:13px}
 .buy{background:#00a651;color:#fff;border:0;width:100%;padding:10px;border-radius:8px;font-weight:bold;margin-top:auto}
 #detail{display:none;position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;padding-bottom:90px}
-#detail img.main{width:100%;height:360px;object-fit:contain;background:#fff}
+.galeri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff}
+.galeri::-webkit-scrollbar{display:none}
+.galeri img{width:100%;height:360px;object-fit:contain;background:#fff;flex:0 0 100%;scroll-snap-align:start}
+.dots{text-align:center;padding:8px;background:#fff}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px}
+.dots span.on{background:#00a651;width:20px;border-radius:10px}
 .pad{padding:14px}.back{background:#00a651;color:#fff;padding:5px 14px;font-weight:bold;cursor:pointer;font-size:22px}
 .chip{border:1px solid #ccc;background:#fff;padding:8px 12px;border-radius:20px;margin:4px}
 .chip.on{border-color:#00a651;color:#00a651;background:#e8f7ee;font-weight:bold}
@@ -54,7 +59,8 @@ input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border
 </div>
 <div id="detail">
 <div class="back" onclick="tutup()">← Kembali</div>
-<img class="main" id="dimg">
+<div class="galeri" id="galeri" onscroll="updateDots()"></div>
+<div class="dots" id="dots"></div>
 <div class="pad">
 <div class="price" id="dharga" style="font-size:26px;color:#ff5a00">Rp149.000</div>
 <span class="old" id="dhargalama">Rp249.000</span> <span style="background:#ffe9dd;color:#ff5a00;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:bold">-40%</span>
@@ -107,6 +113,7 @@ v.style.gridColumn="1 / -1";v.style.height="560px";v.controls=true;v.muted=false
 v.scrollIntoView({behavior:"smooth",block:"start"});
 }
 const WA="6285821931604";
+const fotoGeserVivo=["vivo1.jpg","vivo2.jpg","vivo3.jpg","vivo4.jpg","vivo5.jpg","vivo6.jpg"];
 const fotoWarna={
 Xiaomi:{Orange:"IMG-20261226-WA0068.webp",Hitam:"xiaomi.jpg",Biru:"IMG-20261226-WA0069.webp",Pink:"IMG-20261226-WA0070.webp",Putih:"IMG-20261226-WA0071.webp",Hijau:"IMG-20261226-WA0072.webp",Merah:"IMG-20261226-WA0073.webp"},
 Vivo:{Orange:"IMG-20261226-WA0074.webp",Hitam:"IMG-20261226-WA0075.webp",Biru:"vivo.jpg",Pink:"IMG-20261226-WA0076.webp",Putih:"IMG-20261226-WA0077.webp",Hijau:"IMG-20261226-WA0078.webp",Merah:"IMG-20261226-WA0079.webp"},
@@ -130,6 +137,17 @@ return kap=="10.000 mAh"?249000:149000;
 const kat=[["Semua","▦","semua"],["Vivo","vivo","vivo"],["Samsung","SAMSUNG","samsung"],["Xiaomi","mi","mi"],["Oppo","oppo","oppo"],["iPhone","iPhone","apple"]];
 cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div class="logo ${k[2]}">${k[1]}</div>${k[0]}</div>`).join("");
 let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
+function tampilGaleri(){
+let daftar=[fotoWarna[pilih.merk][warna]];
+if(pilih.merk=="Vivo")daftar=daftar.concat(fotoGeserVivo);
+galeri.innerHTML=daftar.map(f=>`<img src="${f}">`).join("");
+dots.innerHTML=daftar.map((f,i)=>`<span class="${i==0?'on':''}"></span>`).join("");
+galeri.scrollLeft=0;
+}
+function updateDots(){
+let i=Math.round(galeri.scrollLeft/galeri.clientWidth);
+dots.querySelectorAll("span").forEach((d,x)=>d.className=x==i?"on":"");
+}
 function tampil(f){grid.innerHTML=produk.filter(p=>f=="Semua"||p.merk==f).map(p=>{
 let h=hargaProduk(p.merk,"5.000 mAh");
 let lama=p.merk=="iPhone"?"Rp399.000":"Rp249.000";
@@ -157,7 +175,7 @@ setTimeout(()=>popup.style.display="none",6000);
 }
 setTimeout(tampilPopup,8000);setInterval(tampilPopup,14000);
 function buka(m){videoutama.pause();pilih=produk.find(p=>p.merk==m);qty=1;warna=pilih.warnaAwal;kapasitas="5.000 mAh";tipe=pilih.manual?"":pilih.tipe[0];
-dimg.src=fotoWarna[pilih.merk][warna];djudul.textContent=pilih.nama;
+tampilGaleri();djudul.textContent=pilih.nama;
 ddeskripsi.textContent=pilih.manual?"Tipe HP kamu belum ada di produk lain? Tenang kak, order di sini aja kak. Tulis merk dan tipe HP kamu, nanti kami siapkan sesuai tipe HP kamu kak. Pilih warna dan kapasitasnya ya kak. Jangan khawatir kak, semua tipe kami siapkan kak. Kalau ragu, tulis aja tipe HP-nya, nanti kami cek dan siapkan yang paling pas buat HP kamu kak.":"Case charger powerbank, material silikon lembut, presisi & aman.";
 drating.style.display=pilih.manual?"none":"block";
 drating.innerHTML=`⭐ ${pilih.rating} &nbsp;|&nbsp; Terjual ${pilih.terjual} &nbsp;|&nbsp; Stok <b style="color:#00a651">${pilih.stok}</b>`;
@@ -171,7 +189,7 @@ dhargalama.textContent=pilih.merk=="iPhone"?(kapasitas=="10.000 mAh"?"Rp549.000"
 dtotal.textContent="Rp"+(harga*qty).toLocaleString("id-ID");
 dkapasitas.innerHTML=["5.000 mAh","10.000 mAh"].map(k=>`<button class="chip ${kapasitas==k?'on':''}" onclick="kapasitas='${k}';gambar()">${k} - Rp${hargaProduk(pilih.merk,k).toLocaleString("id-ID")}</button>`).join("");
 const w=[["Orange","#ff6a00"],["Hitam","#000"],["Biru","#245bff"],["Pink","#ff8fb3"],["Putih","#fff"],["Hijau","#00a651"],["Merah","#e60000"]];
-dwarna.innerHTML=w.filter(x=>fotoWarna[pilih.merk][x[0]]).map(x=>`<span title="${x[0]}" class="warna ${warna==x[0]?'on':''}" style="background:${x[1]}" onclick="warna='${x[0]}';dimg.src=fotoWarna[pilih.merk]['${x[0]}'];gambar()"></span>`).join("");
+dwarna.innerHTML=w.filter(x=>fotoWarna[pilih.merk][x[0]]).map(x=>`<span title="${x[0]}" class="warna ${warna==x[0]?'on':''}" style="background:${x[1]}" onclick="warna='${x[0]}';tampilGaleri();gambar()"></span>`).join("");
 if(pilih.manual){
 dtipe.innerHTML=`<input id="tipemanual" placeholder="Tulis Tipe HP Kamu, contoh: Realme C55" value="${tipe}" oninput="tipe=this.value">`;
 }else{
