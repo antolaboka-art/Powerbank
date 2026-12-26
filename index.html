@@ -20,9 +20,9 @@ video{width:100%;height:450px;object-fit:cover;background:#000;display:block}
 .old{color:#888;text-decoration:line-through;font-size:13px}
 .buy{background:#00a651;color:#fff;border:0;width:100%;padding:10px;border-radius:8px;font-weight:bold;margin-top:auto}
 #detail{display:none;position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;padding-bottom:90px}
-.galeri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff}
+.galeri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff;align-items:flex-start}
 .galeri::-webkit-scrollbar{display:none}
-.galeri img{width:100%;height:360px;object-fit:contain;background:#fff;flex:0 0 100%;scroll-snap-align:start}
+.galeri img{width:100%;height:auto;object-fit:contain;background:#fff;flex:0 0 100%;scroll-snap-align:start;display:block}
 .dots{text-align:center;padding:8px;background:#fff}
 .dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px}
 .dots span.on{background:#00a651;width:20px;border-radius:10px}
@@ -113,7 +113,13 @@ v.style.gridColumn="1 / -1";v.style.height="560px";v.controls=true;v.muted=false
 v.scrollIntoView({behavior:"smooth",block:"start"});
 }
 const WA="6285821931604";
-const fotoGeserVivo=["vivo1.jpg","vivo2.webp","vivo3.webp","vivo4.webp","vivo5.jpg","vivo6.webp"];
+const fotoGeser={
+Vivo:["vivo1.jpg","vivo2.jpg","vivo3.jpg","vivo4.jpg","vivo5.jpg","vivo6.jpg"],
+Samsung:["sam1.jpg","sam2.jpg","sam3.jpg","sam4.jpg","sam5.jpg","sam6.jpg"],
+Xiaomi:["mi1.jpg","mi2.jpg","mi3.jpg","mi4.jpg","mi5.jpg","mi6.jpg"],
+Oppo:["oppo1.jpg","oppo2.jpg","oppo3.jpg","oppo4.jpg","oppo5.jpg","oppo6.jpg"],
+iPhone:["ip1.jpg","ip2.jpg","ip3.jpg","ip4.jpg","ip5.jpg","ip6.jpg"]
+};
 const fotoWarna={
 Xiaomi:{Orange:"IMG-20261226-WA0068.webp",Hitam:"xiaomi.jpg",Biru:"IMG-20261226-WA0069.webp",Pink:"IMG-20261226-WA0070.webp",Putih:"IMG-20261226-WA0071.webp",Hijau:"IMG-20261226-WA0072.webp",Merah:"IMG-20261226-WA0073.webp"},
 Vivo:{Orange:"IMG-20261226-WA0074.webp",Hitam:"IMG-20261226-WA0075.webp",Biru:"vivo.jpg",Pink:"IMG-20261226-WA0076.webp",Putih:"IMG-20261226-WA0077.webp",Hijau:"IMG-20261226-WA0078.webp",Merah:"IMG-20261226-WA0079.webp"},
@@ -139,7 +145,7 @@ cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div cla
 let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
 function tampilGaleri(){
 let daftar=[fotoWarna[pilih.merk][warna]];
-if(pilih.merk=="Vivo")daftar=daftar.concat(fotoGeserVivo);
+if(fotoGeser[pilih.merk])daftar=daftar.concat(fotoGeser[pilih.merk]);
 galeri.innerHTML=daftar.map(f=>`<img src="${f}">`).join("");
 dots.innerHTML=daftar.map((f,i)=>`<span class="${i==0?'on':''}"></span>`).join("");
 galeri.scrollLeft=0;
@@ -179,7 +185,7 @@ tampilGaleri();djudul.textContent=pilih.nama;
 ddeskripsi.textContent=pilih.manual?"Tipe HP kamu belum ada di produk lain? Tenang kak, order di sini aja kak. Tulis merk dan tipe HP kamu, nanti kami siapkan sesuai tipe HP kamu kak. Pilih warna dan kapasitasnya ya kak. Jangan khawatir kak, semua tipe kami siapkan kak. Kalau ragu, tulis aja tipe HP-nya, nanti kami cek dan siapkan yang paling pas buat HP kamu kak.":"Case charger powerbank, material silikon lembut, presisi & aman.";
 drating.style.display=pilih.manual?"none":"block";
 drating.innerHTML=`⭐ ${pilih.rating} &nbsp;|&nbsp; Terjual ${pilih.terjual} &nbsp;|&nbsp; Stok <b style="color:#00a651">${pilih.stok}</b>`;
-detail.style.display="block";popup.style.display="none";gambar()}
+detail.style.display="block";detail.scrollTop=0;popup.style.display="none";gambar()}
 function gambar(){
 let lama=document.getElementById("tipemanual");if(lama)tipe=lama.value;
 dwarnanama.textContent=warna;dtipenama.textContent=pilih.manual?"Tulis sendiri ya kak":tipe;dqty.textContent=qty;dkapasitasnama.textContent=kapasitas;
