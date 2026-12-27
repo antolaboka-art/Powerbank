@@ -203,7 +203,7 @@ for(let k=0;k<4;k++){
 let m=tetangga[k];
 if(m>=0&&m<N&&calon[m]&&!sudah[m]){sudah[m]=1;tumpuk.push(m);}
 }}
-if(gumpalan.length>N*.0035&&jumlahKuat/gumpalan.length>.22){
+if((gumpalan.length>N*.0035&&jumlahKuat/gumpalan.length>.45)||(gumpalan.length>N*.001&&jumlahKuat/gumpalan.length>.75)){
 gumpalan.forEach(n=>mask[n]=1);
 }
 }}
