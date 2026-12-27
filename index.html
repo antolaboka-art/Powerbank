@@ -188,25 +188,35 @@ if(beda<a[1]+20&&s>Math.max(.18,a[0]-.28)&&l>.05&&l<.80)calon[n]=1;
 if(beda<a[1]&&s>a[0]&&l>.08&&l<a[2])kuat[n]=1;
 }}
 if(merk!="Xiaomi"){
-let sudah=new Uint8Array(N);
+let sudah=new Uint8Array(N),semua=[];
 for(let awal=0;awal<N;awal++){
 if(!calon[awal]||sudah[awal])continue;
-let gumpalan=[],tumpuk=[awal],jumlahKuat=0;
+let gumpalan=[],tumpuk=[awal],jumlahKuat=0,jumlahS=0;
+let minX=W,maxX=0,minY=H,maxY=0;
 sudah[awal]=1;
 while(tumpuk.length){
-let n=tumpuk.pop();
+let n=tumpuk.pop(),xx=n%W,yy=(n-xx)/W;
 gumpalan.push(n);
 if(kuat[n])jumlahKuat++;
-let xx=n%W;
+jumlahS+=S[n];
+if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;
+if(yy<minY)minY=yy;if(yy>maxY)maxY=yy;
 let tetangga=[xx>0?n-1:-1,xx<W-1?n+1:-1,n-W,n+W];
 for(let k=0;k<4;k++){
 let m=tetangga[k];
 if(m>=0&&m<N&&calon[m]&&!sudah[m]){sudah[m]=1;tumpuk.push(m);}
 }}
-if((gumpalan.length>N*.0035&&jumlahKuat/gumpalan.length>.45)||(gumpalan.length>N*.001&&jumlahKuat/gumpalan.length>.75)){
-gumpalan.forEach(n=>mask[n]=1);
+semua.push({g:gumpalan,kuat:jumlahKuat/gumpalan.length,rataS:jumlahS/gumpalan.length,minX:minX,maxX:maxX,minY:minY,maxY:maxY});
 }
-}}
+let besar=semua[0];
+semua.forEach(o=>{if(o.g.length>besar.g.length)besar=o;});
+semua.forEach(o=>{
+let dekat=o.maxX>besar.minX-W*.18&&o.minX<besar.maxX+W*.18&&o.maxY>besar.minY-H*.18&&o.minY<besar.maxY+H*.18;
+let nempel=o.maxX>besar.minX-W*.04&&o.minX<besar.maxX+W*.04&&o.maxY>besar.minY-H*.04&&o.minY<besar.maxY+H*.04;
+if(o==besar||(dekat&&o.rataS>.62&&((o.g.length>N*.0035&&o.kuat>.45)||(o.g.length>N*.0006&&o.kuat>.55)))||(nempel&&o.g.length>N*.0003&&o.rataS>.55&&o.kuat>.30)){
+o.g.forEach(n=>mask[n]=1);
+}});
+}
 for(let n=0;n<N;n++){
 if(!mask[n])continue;
 let i=n*4,rgb;
