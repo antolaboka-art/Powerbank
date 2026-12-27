@@ -143,10 +143,18 @@ return kap=="10.000 mAh"?249000:149000;
 const kat=[["Semua","▦","semua"],["Vivo","vivo","vivo"],["Samsung","SAMSUNG","samsung"],["Xiaomi","mi","mi"],["Oppo","oppo","oppo"],["iPhone","iPhone","apple"]];
 cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div class="logo ${k[2]}">${k[1]}</div>${k[0]}</div>`).join("");
 let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
+const hueDasar={Vivo:220,Samsung:155,Oppo:0,iPhone:25,"Semua Tipe":25};
+const hueTujuan={Orange:25,Merah:0,Pink:330,Biru:220,Hijau:155};
+function efekWarna(){
+if(warna=="Hitam")return pilih.merk=="Xiaomi"?"none":"grayscale(1) brightness(.45)";
+if(warna=="Putih")return "grayscale(1) brightness(1.7) contrast(.85)";
+if(pilih.merk=="Xiaomi")return `brightness(2) sepia(1) saturate(6) hue-rotate(${hueTujuan[warna]-40}deg)`;
+return `hue-rotate(${hueTujuan[warna]-hueDasar[pilih.merk]}deg) saturate(1.15)`;
+}
 function tampilGaleri(){
 let daftar=[fotoWarna[pilih.merk][warna]];
 if(fotoGeser[pilih.merk])daftar=daftar.concat(fotoGeser[pilih.merk]);
-galeri.innerHTML=daftar.map(f=>`<img src="${f}">`).join("");
+galeri.innerHTML=daftar.map((f,i)=>`<img src="${f}" style="filter:${i==0&&pilih.merk!="Semua Tipe"?"none":efekWarna()}">`).join("");
 dots.innerHTML=daftar.map((f,i)=>`<span class="${i==0?'on':''}"></span>`).join("");
 galeri.scrollLeft=0;
 }
