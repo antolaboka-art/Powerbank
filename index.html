@@ -143,8 +143,9 @@ return kap=="10.000 mAh"?249000:149000;
 const kat=[["Semua","▦","semua"],["Vivo","vivo","vivo"],["Samsung","SAMSUNG","samsung"],["Xiaomi","mi","mi"],["Oppo","oppo","oppo"],["iPhone","iPhone","apple"]];
 cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div class="logo ${k[2]}">${k[1]}</div>${k[0]}</div>`).join("");
 let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
-const hueDasar={Vivo:220,Samsung:155,Oppo:0,iPhone:25,"Semua Tipe":25};
+const hueDasar={Vivo:220,Samsung:160,Oppo:0,iPhone:25,"Semua Tipe":25};
 const hueTujuan={Orange:25,Merah:0,Pink:340,Biru:220,Hijau:150};
+const aturan={Vivo:[.55,35,.72],Samsung:[.28,28,.78],Oppo:[.6,30,.72],iPhone:[.65,25,.72],"Semua Tipe":[.55,35,.72]};
 let cacheWarna={};
 function rgbHsl(r,g,b){r/=255;g/=255;b/=255;let mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
 if(mx!=mn){let d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
@@ -163,7 +164,7 @@ try{
 let c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;
 let x=c.getContext("2d");x.drawImage(im,0,0);
 let d=x.getImageData(0,0,c.width,c.height),p=d.data;
-let dasar=hueDasar[pilih.merk],batas=(pilih.merk=="Oppo"||pilih.merk=="iPhone")?.55:.35;
+let dasar=hueDasar[pilih.merk],a=aturan[pilih.merk];
 for(let i=0;i<p.length;i+=4){
 let hsl=rgbHsl(p[i],p[i+1],p[i+2]),h=hsl[0],s=hsl[1],l=hsl[2],rgb=null;
 if(pilih.merk=="Xiaomi"){
@@ -173,7 +174,7 @@ else rgb=hslRgb(hueTujuan[warna],warna=="Pink"?.6:.85,.28+l*.8);
 }
 }else{
 let beda=Math.abs(h-dasar);if(beda>180)beda=360-beda;
-if(beda<42&&s>batas){
+if(beda<a[1]&&s>a[0]&&l>.1&&l<a[2]){
 if(warna=="Hitam")rgb=hslRgb(0,0,l*.35);
 else if(warna=="Putih")rgb=hslRgb(0,0,.78+l*.22);
 else if(warna=="Pink")rgb=hslRgb(340,Math.min(s,.62),Math.min(l+.14,.82));
