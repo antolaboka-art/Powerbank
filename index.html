@@ -143,106 +143,12 @@ return kap=="10.000 mAh"?249000:149000;
 const kat=[["Semua","▦","semua"],["Vivo","vivo","vivo"],["Samsung","SAMSUNG","samsung"],["Xiaomi","mi","mi"],["Oppo","oppo","oppo"],["iPhone","iPhone","apple"]];
 cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div class="logo ${k[2]}">${k[1]}</div>${k[0]}</div>`).join("");
 let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
-const hueDasar={Vivo:220,Samsung:160,Oppo:0,iPhone:25,"Semua Tipe":25};
-const hueTujuan={Orange:25,Merah:0,Pink:340,Biru:220,Hijau:150};
-const aturan={Vivo:[.60,28,.66],Samsung:[.28,28,.78],Oppo:[.6,30,.72],iPhone:[.65,25,.72],"Semua Tipe":[.55,35,.72]};
-let cacheWarna={};
-function rgbHsl(r,g,b){r/=255;g/=255;b/=255;let mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
-if(mx!=mn){let d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
-if(mx==r)h=((g-b)/d+(g<b?6:0))*60;else if(mx==g)h=((b-r)/d+2)*60;else h=((r-g)/d+4)*60;}
-return[h,s,l];}
-function hslRgb(h,s,l){h=((h%360)+360)%360/360;let f=function(p,q,t){if(t<0)t++;if(t>1)t--;
-if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};
-if(s==0)return[l*255,l*255,l*255];let q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;
-return[f(p,q,h+1/3)*255,f(p,q,h)*255,f(p,q,h-1/3)*255];}
-function warnaBaru(warnaDipilih,s,l){
-if(warnaDipilih=="Hitam")return hslRgb(0,0,Math.min(l*.42,.30));
-if(warnaDipilih=="Putih")return hslRgb(0,0,.78+l*.22);
-if(warnaDipilih=="Pink")return hslRgb(338,.48,Math.max(.60,Math.min(.76,.66+(l-.45)*.35)));
-return hslRgb(hueTujuan[warnaDipilih],Math.max(s,.75),l);
-}
-function gantiWarnaFoto(img){
-let kunci=pilih.merk+warna+img.dataset.asli;
-if(cacheWarna[kunci]){img.src=cacheWarna[kunci];return;}
-let merk=pilih.merk,warnaDipilih=warna;
-let im=new Image();
-im.onload=function(){
-try{
-let skala=Math.min(1,850/im.naturalWidth);
-let c=document.createElement("canvas");
-c.width=Math.round(im.naturalWidth*skala);c.height=Math.round(im.naturalHeight*skala);
-let x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);
-let d=x.getImageData(0,0,c.width,c.height),p=d.data;
-let W=c.width,H=c.height,N=W*H;
-let dasar=hueDasar[merk],a=aturan[merk];
-let calon=new Uint8Array(N),kuat=new Uint8Array(N),mask=new Uint8Array(N);
-let S=new Float32Array(N),L=new Float32Array(N);
-for(let n=0;n<N;n++){
-let i=n*4,hsl=rgbHsl(p[i],p[i+1],p[i+2]),h=hsl[0],s=hsl[1],l=hsl[2];
-S[n]=s;L[n]=l;
-if(merk=="Xiaomi"){
-if(warnaDipilih!="Hitam"&&l<.35&&s<.4)mask[n]=1;
-}else{
-let beda=Math.abs(h-dasar);if(beda>180)beda=360-beda;
-if(beda<a[1]+20&&s>Math.max(.15,a[0]-.42)&&l>.05&&l<.85)calon[n]=1;
-if(beda<a[1]&&s>a[0]&&l>.08&&l<a[2])kuat[n]=1;
-}}
-if(merk!="Xiaomi"){
-let sudah=new Uint8Array(N),semua=[];
-for(let awal=0;awal<N;awal++){
-if(!calon[awal]||sudah[awal])continue;
-let gumpalan=[],tumpuk=[awal],jumlahKuat=0,jumlahS=0;
-let minX=W,maxX=0,minY=H,maxY=0;
-sudah[awal]=1;
-while(tumpuk.length){
-let n=tumpuk.pop(),xx=n%W,yy=(n-xx)/W;
-gumpalan.push(n);
-if(kuat[n])jumlahKuat++;
-jumlahS+=S[n];
-if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;
-if(yy<minY)minY=yy;if(yy>maxY)maxY=yy;
-let tetangga=[xx>0?n-1:-1,xx<W-1?n+1:-1,n-W,n+W];
-for(let k=0;k<4;k++){
-let m=tetangga[k];
-if(m>=0&&m<N&&calon[m]&&!sudah[m]){sudah[m]=1;tumpuk.push(m);}
-}}
-semua.push({g:gumpalan,kuat:jumlahKuat/gumpalan.length,rataS:jumlahS/gumpalan.length,minX:minX,maxX:maxX,minY:minY,maxY:maxY});
-}
-let calonBesar=semua.filter(o=>o.kuat>.4);
-let besar=calonBesar.length?calonBesar[0]:semua[0];
-calonBesar.forEach(o=>{if(o.g.length>besar.g.length)besar=o;});
-semua.forEach(o=>{
-let dekat=o.maxX>besar.minX-W*.18&&o.minX<besar.maxX+W*.18&&o.maxY>besar.minY-H*.18&&o.minY<besar.maxY+H*.18;
-let nempel=o.maxX>besar.minX-W*.04&&o.minX<besar.maxX+W*.04&&o.maxY>besar.minY-H*.04&&o.minY<besar.maxY+H*.04;
-let tipisPanjang=((o.maxX-o.minX>W*.45||o.maxY-o.minY>H*.45)&&o.g.length/((o.maxX-o.minX+1)*(o.maxY-o.minY+1))<.3)||(o.maxX-o.minX>W*.08&&o.maxY-o.minY<H*.04)||(o.maxY-o.minY>H*.02&&o.maxX-o.minX<W*.04);
-if(o==besar||(dekat&&o.rataS>.62&&((o.g.length>N*.0035&&o.kuat>.45)||(o.g.length>N*.0006&&o.kuat>.55)))||(nempel&&o.g.length>N*.0003&&o.rataS>.55&&o.kuat>.30)||(o.g.length>N*.00003&&o.rataS>.38&&o.kuat>.18&&tipisPanjang)){
-o.g.forEach(n=>mask[n]=1);
-}});
-}
-for(let n=0;n<N;n++){
-if(!mask[n])continue;
-let i=n*4,rgb;
-if(merk=="Xiaomi"){
-if(warnaDipilih=="Putih")rgb=hslRgb(0,0,.82+L[n]*.4);
-else if(warnaDipilih=="Pink")rgb=hslRgb(338,.48,.62+L[n]*.5);
-else rgb=hslRgb(hueTujuan[warnaDipilih],.85,.28+L[n]*.8);
-}else rgb=warnaBaru(warnaDipilih,S[n],L[n]);
-p[i]=rgb[0];p[i+1]=rgb[1];p[i+2]=rgb[2];
-}
-x.putImageData(d,0,0);
-cacheWarna[kunci]=c.toDataURL("image/jpeg",.9);
-img.src=cacheWarna[kunci];
-}catch(e){}
-};
-im.src=img.dataset.asli;
-}
 function tampilGaleri(){
 let daftar=[fotoWarna[pilih.merk][warna]];
 if(fotoGeser[pilih.merk])daftar=daftar.concat(fotoGeser[pilih.merk]);
-galeri.innerHTML=daftar.map((f,i)=>`<img src="${f}" data-asli="${f}" data-ubah="${i==0&&pilih.merk!="Semua Tipe"?0:1}">`).join("");
+galeri.innerHTML=daftar.map(f=>`<img src="${f}">`).join("");
 dots.innerHTML=daftar.map((f,i)=>`<span class="${i==0?'on':''}"></span>`).join("");
 galeri.scrollLeft=0;
-galeri.querySelectorAll("img[data-ubah='1']").forEach(gantiWarnaFoto);
 }
 function updateDots(){
 let i=Math.round(galeri.scrollLeft/galeri.clientWidth);
