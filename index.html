@@ -213,7 +213,7 @@ semua.forEach(o=>{if(o.g.length>besar.g.length)besar=o;});
 semua.forEach(o=>{
 let dekat=o.maxX>besar.minX-W*.18&&o.minX<besar.maxX+W*.18&&o.maxY>besar.minY-H*.18&&o.minY<besar.maxY+H*.18;
 let nempel=o.maxX>besar.minX-W*.04&&o.minX<besar.maxX+W*.04&&o.maxY>besar.minY-H*.04&&o.minY<besar.maxY+H*.04;
-let tipisPanjang=((o.maxX-o.minX>W*.45||o.maxY-o.minY>H*.45)&&o.g.length/((o.maxX-o.minX+1)*(o.maxY-o.minY+1))<.3)||(o.maxX-o.minX>W*.35&&o.maxY-o.minY<H*.035)||(o.maxY-o.minY>H*.35&&o.maxX-o.minX<W*.035);
+let tipisPanjang=((o.maxX-o.minX>W*.45||o.maxY-o.minY>H*.45)&&o.g.length/((o.maxX-o.minX+1)*(o.maxY-o.minY+1))<.3)||(o.maxX-o.minX>W*.2&&o.maxY-o.minY<H*.035)||(o.maxY-o.minY>H*.1&&o.maxX-o.minX<W*.025);
 if(o==besar||(dekat&&o.rataS>.62&&((o.g.length>N*.0035&&o.kuat>.45)||(o.g.length>N*.0006&&o.kuat>.55)))||(nempel&&o.g.length>N*.0003&&o.rataS>.55&&o.kuat>.30)||(o.g.length>N*.0002&&o.rataS>.6&&o.kuat>.45&&tipisPanjang)){
 o.g.forEach(n=>mask[n]=1);
 }});
