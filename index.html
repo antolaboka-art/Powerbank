@@ -113,6 +113,13 @@ v.style.gridColumn="1 / -1";v.style.height="560px";v.controls=true;v.muted=false
 v.scrollIntoView({behavior:"smooth",block:"start"});
 }
 const WA="6285821931604";
+const fotoGeser={
+Vivo:["vivo1.jpg","vivo2.webp","vivo3.webp","vivo4.webp","vivo5.jpg","vivo6.webp"],
+Samsung:["samsung1.jpg","samsung2.jpg","samsung3.jpg","samsung4.jpg","samsung5.jpg","samsung6.jpg"],
+Xiaomi:["xiaomi1.jpg","xiaomi2.jpg","xiaomi3.jpg","xiaomi4.jpg","xiaomi5.jpg","xiaomi6.jpg"],
+Oppo:["oppo1.jpg","oppo2.jpg","oppo3.jpg","oppo4.jpg","oppo5.jpg","oppo6.jpg"],
+iPhone:["iphone1.jpg","iphone2.jpg","iphone3.jpg","iphone4.jpg","iphone5.jpg","iphone6.jpg"]
+};
 const fotoWarna={
 Xiaomi:{Orange:"IMG-20261226-WA0068.webp",Hitam:"xiaomi.jpg",Biru:"IMG-20261226-WA0069.webp",Pink:"IMG-20261226-WA0070.webp",Putih:"IMG-20261226-WA0071.webp",Hijau:"IMG-20261226-WA0072.webp",Merah:"IMG-20261226-WA0073.webp"},
 Vivo:{Orange:"IMG-20261226-WA0074.webp",Hitam:"IMG-20261226-WA0075.webp",Biru:"vivo.jpg",Pink:"IMG-20261226-WA0076.webp",Putih:"IMG-20261226-WA0077.webp",Hijau:"IMG-20261226-WA0078.webp",Merah:"IMG-20261226-WA0079.webp"},
@@ -138,8 +145,9 @@ cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div cla
 let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
 function tampilGaleri(){
 let daftar=[fotoWarna[pilih.merk][warna]];
+if(fotoGeser[pilih.merk])daftar=daftar.concat(fotoGeser[pilih.merk]);
 galeri.innerHTML=daftar.map(f=>`<img src="${f}">`).join("");
-dots.innerHTML="";
+dots.innerHTML=daftar.map((f,i)=>`<span class="${i==0?'on':''}"></span>`).join("");
 galeri.scrollLeft=0;
 }
 function updateDots(){
