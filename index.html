@@ -145,7 +145,7 @@ cats.innerHTML=kat.map(k=>`<div class="cat" onclick="tampil('${k[0]}')"><div cla
 let pilih,warna="Orange",tipe="",qty=1,kapasitas="5.000 mAh";
 const hueDasar={Vivo:220,Samsung:160,Oppo:0,iPhone:25,"Semua Tipe":25};
 const hueTujuan={Orange:25,Merah:0,Pink:340,Biru:220,Hijau:150};
-const aturan={Vivo:[.55,35,.72],Samsung:[.28,28,.78],Oppo:[.6,30,.72],iPhone:[.65,25,.72],"Semua Tipe":[.55,35,.72]};
+const aturan={Vivo:[.68,24,.60],Samsung:[.28,28,.78],Oppo:[.6,30,.72],iPhone:[.65,25,.72],"Semua Tipe":[.55,35,.72]};
 let cacheWarna={};
 function rgbHsl(r,g,b){r/=255;g/=255;b/=255;let mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
 if(mx!=mn){let d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
@@ -166,21 +166,24 @@ let x=c.getContext("2d");x.drawImage(im,0,0);
 let d=x.getImageData(0,0,c.width,c.height),p=d.data;
 let dasar=hueDasar[pilih.merk],a=aturan[pilih.merk];
 for(let i=0;i<p.length;i+=4){
-let hsl=rgbHsl(p[i],p[i+1],p[i+2]),h=hsl[0],s=hsl[1],l=hsl[2],rgb=null;
+let hsl=rgbHsl(p[i],p[i+1],p[i+2]),h=hsl[0],s=hsl[1],l=hsl[2],rgb=null,w=0;
 if(pilih.merk=="Xiaomi"){
 if(warna!="Hitam"&&l<.35&&s<.4){
+w=Math.min(1,(.35-l)/.15)*Math.min(1,(.4-s)/.2);
 if(warna=="Putih")rgb=hslRgb(0,0,.82+l*.4);
-else rgb=hslRgb(hueTujuan[warna],warna=="Pink"?.6:.85,.28+l*.8);
+else if(warna=="Pink")rgb=hslRgb(338,.48,.62+l*.5);
+else rgb=hslRgb(hueTujuan[warna],.85,.28+l*.8);
 }
 }else{
 let beda=Math.abs(h-dasar);if(beda>180)beda=360-beda;
 if(beda<a[1]&&s>a[0]&&l>.1&&l<a[2]){
+w=Math.min(1,(s-a[0])/.12)*Math.min(1,(a[1]-beda)/8)*Math.min(1,(a[2]-l)/.08);
 if(warna=="Hitam")rgb=hslRgb(0,0,l*.35);
 else if(warna=="Putih")rgb=hslRgb(0,0,.78+l*.22);
-else if(warna=="Pink")rgb=hslRgb(340,Math.min(s,.62),Math.min(l+.14,.82));
+else if(warna=="Pink")rgb=hslRgb(338,.48,Math.max(.60,Math.min(.76,.66+(l-.45)*.35)));
 else rgb=hslRgb(hueTujuan[warna],Math.max(s,.75),l);
 }}
-if(rgb){p[i]=rgb[0];p[i+1]=rgb[1];p[i+2]=rgb[2];}
+if(rgb&&w>0){p[i]=p[i]*(1-w)+rgb[0]*w;p[i+1]=p[i+1]*(1-w)+rgb[1]*w;p[i+2]=p[i+2]*(1-w)+rgb[2]*w;}
 }
 x.putImageData(d,0,0);
 cacheWarna[kunci]=c.toDataURL("image/jpeg",.88);
