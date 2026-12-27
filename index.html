@@ -208,8 +208,9 @@ if(m>=0&&m<N&&calon[m]&&!sudah[m]){sudah[m]=1;tumpuk.push(m);}
 }}
 semua.push({g:gumpalan,kuat:jumlahKuat/gumpalan.length,rataS:jumlahS/gumpalan.length,minX:minX,maxX:maxX,minY:minY,maxY:maxY});
 }
-let besar=semua[0];
-semua.forEach(o=>{if(o.g.length>besar.g.length)besar=o;});
+let calonBesar=semua.filter(o=>o.kuat>.4);
+let besar=calonBesar.length?calonBesar[0]:semua[0];
+calonBesar.forEach(o=>{if(o.g.length>besar.g.length)besar=o;});
 semua.forEach(o=>{
 let dekat=o.maxX>besar.minX-W*.18&&o.minX<besar.maxX+W*.18&&o.maxY>besar.minY-H*.18&&o.minY<besar.maxY+H*.18;
 let nempel=o.maxX>besar.minX-W*.04&&o.minX<besar.maxX+W*.04&&o.maxY>besar.minY-H*.04&&o.minY<besar.maxY+H*.04;
